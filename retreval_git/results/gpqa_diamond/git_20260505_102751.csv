@@ -1,0 +1,102 @@
+problem_id,domain,subdomain,expected,predicted,passed,wall_seconds,git_sha,raw_excerpt
+rec06pnAkLOr2t2mp,Physics,Physics (general),C,C,True,255.21,ab881193e658,C
+rec0Arme2jcXQZnAW,Chemistry,Organic Chemistry,B,B,True,387.04,b754f7db4910,B
+rec0wZvZgiz320KRs,Physics,Quantum Mechanics,C,C,True,298.27,b4adf5a74ab7,C
+rec0yTRmO1o1xCA6H,Physics,Electromagnetism and Photonics,A,A,True,272.11,1a4de7974174,A
+rec1zl5LvaatzGhFt,Physics,Quantum Mechanics,A,A,True,300.68,55a5e68e1d54,A
+rec260hNUCEj109Dj,Physics,Quantum Mechanics,A,,False,600.0,,
+rec2UlKqC6RFHdcro,Physics,High-energy particle physics,A,A,True,560.27,6a316ed9fd05,A
+rec2ZTsqazBZ3LTWZ,Biology,Genetics,B,,False,600.0,,
+rec2fsnzUuvNtUYK8,Chemistry,Organic Chemistry,D,A,False,564.48,ec6e9bd181d2,A
+rec4JrWy7Il8ho5vk,Physics,Astrophysics,B,B,True,250.43,c0acaa2afd6c,B
+rec4L69T0Y1AS4AFS,Biology,Molecular Biology,A,A,True,560.68,b161f8cee6d7,A
+rec4UqStf9WUVif1f,Physics,High-energy particle physics,C,,False,600.0,,
+rec4r4KWNLrT7g2kR,Chemistry,Organic Chemistry,A,,False,600.0,,
+rec527dNeEtWJrYNl,Biology,Molecular Biology,C,C,True,296.09,495bbd78852e,C
+rec5eA17Qr1ucNLUf,Physics,Physics (general),C,C,True,256.71,569e65ac8200,C
+rec5rjeLsEq5Fg7Oj,Chemistry,Organic Chemistry,B,,False,600.0,,
+rec7C06XOB2h298ue,Chemistry,Chemistry (general),C,C,True,474.11,740441dd5d57,C
+rec7qmSnbud4FHSqL,Physics,Physics (general),B,,False,600.0,,
+rec8nshandHARTkrg,Chemistry,Organic Chemistry,A,,False,600.0,,
+rec8y3ZrBOcLgNEkE,Physics,Quantum Mechanics,C,C,True,210.8,5c90de729d79,C
+rec9GugrngvsQR99A,Chemistry,Organic Chemistry,B,B,True,254.28,3818bf70f5b5,B
+rec9ubQihAh6g9bft,Chemistry,Chemistry (general),C,A,False,238.35,ca5e67eaa7bb,A
+recA1i5ZAh0Uzclxp,Chemistry,Organic Chemistry,D,,False,600.0,,
+recAAJoHMW45Lv5je,Chemistry,Organic Chemistry,D,,False,600.0,,
+recBGxVySx1pkrO1i,Chemistry,Organic Chemistry,B,,False,600.0,,
+recBXlqrZUCR897It,Chemistry,Organic Chemistry,C,,False,600.0,,
+recBtVK8rBVtIlXDq,Biology,Molecular Biology,C,C,True,370.84,36112b91d522,C
+recCJJOeBGERaHYax,Chemistry,Organic Chemistry,C,,False,600.0,,
+recD8oX1KevFbl7bL,Biology,Genetics,C,A,False,523.62,5aba483ddf20,A
+recDDxpS9s8cwkqfq,Chemistry,Organic Chemistry,A,A,True,216.96,c86e01485b0d,A
+recDj2Y2BbtV02Wv5,Chemistry,Organic Chemistry,B,,False,600.0,,
+recDytVnNYZe2HuUU,Physics,High-energy particle physics,C,C,True,502.72,6ca59a107a7b,C
+recEmTBhx2hgw6tPQ,Chemistry,Organic Chemistry,C,,False,600.0,,
+recFaL6j8UMhutXrc,Chemistry,Organic Chemistry,B,,False,600.0,,
+recG1ljJQcVy6CbSl,Physics,Physics (general),C,,False,600.0,,
+recGFKDUd8qgz81Zl,Physics,Astrophysics,B,B,True,408.32,3b2cc61204cc,B
+recGFNRVl1qBZGwyU,Chemistry,Organic Chemistry,B,,False,600.0,,
+recHVUd2DkoKfedJZ,Chemistry,Organic Chemistry,B,,False,600.0,,
+recI1ls9OXdxatHQn,Physics,Quantum Mechanics,D,D,True,437.54,85cabe9ff204,D
+recIDiDKKrN61Auyr,Chemistry,Organic Chemistry,D,D,True,144.74,e9b701e41de5,D
+recIIUynGGpsGEYuo,Physics,Relativistic Mechanics,C,C,True,300.58,60cb4504c842,C
+recIMcQfaQNa6vzsT,Physics,Astrophysics,C,C,True,404.02,c667bae2b734,C
+recINSFEYLCyyd08m,Chemistry,Organic Chemistry,B,,False,600.0,,
+recIOlKBsOeEcgkA1,Biology,Molecular Biology,D,D,True,214.12,9a1927d8aea0,D
+recIj8lR4tuDgrHou,Physics,Quantum Mechanics,C,C,True,454.69,c7ad08d528c3,C
+recIlghoOw5VbY4Zh,Chemistry,Organic Chemistry,B,,False,600.0,,
+recJJcOHhFeSaRpl4,Chemistry,Organic Chemistry,D,D,True,307.55,7a43d69e2052,D
+recJZ3QEfRKjYw9a7,Chemistry,Organic Chemistry,B,,False,600.0,,
+recK9F5aqdaybl8bb,Chemistry,Organic Chemistry,D,,False,600.0,,
+recKcjTwONILZqHAX,Physics,High-energy particle physics,C,C,True,496.89,9e9fb03b173a,C
+recKm6LNWykGapmCr,Physics,Electromagnetism and Photonics,B,B,True,533.74,acb209dc5d4c,B
+recKv4hFyNpViUXnL,Physics,Astrophysics,C,C,True,472.66,c44a5fef39f2,C
+recL9MFV5zmdlle5T,Chemistry,Chemistry (general),A,D,False,427.6,c69f5ed8be69,D
+recLAgwx9vbgB5EHk,Chemistry,Organic Chemistry,A,A,True,499.06,d1fc0f606807,A
+recLSzwBUS3olCjhl,Chemistry,Chemistry (general),B,B,True,248.92,708359f729a1,B
+recLrRirj7iXoB0rU,Physics,Quantum Mechanics,B,,False,600.0,,
+recN4DY9Q5V03glmQ,Physics,Quantum Mechanics,C,D,False,484.8,0c466dff287b,D
+recNAiPUKOulQbKVP,Physics,High-energy particle physics,D,D,True,383.87,0c6f58d06ca0,D
+recNFJjE5PPTqVJGv,Chemistry,Chemistry (general),C,,False,600.0,,
+recNu3MXkvWUzHZr9,Physics,Relativistic Mechanics,B,,False,600.0,,
+recNuT2oSnO86bxOx,Chemistry,Organic Chemistry,D,D,True,556.67,fec4e3c8e662,D
+recO3hvCWRGiG0odN,Chemistry,Organic Chemistry,D,,False,600.0,,
+recOYsaYs6RmtlTDy,Physics,Quantum Mechanics,D,D,True,368.94,23516a3d4f06,D
+recOkA2zsy4GSMD9R,Chemistry,Inorganic Chemistry,A,,False,600.0,,
+recOvqPKUtyy9ISA1,Chemistry,Organic Chemistry,D,,False,600.0,,
+recPL4ZPpVYxgMu57,Physics,High-energy particle physics,B,B,True,201.61,7b0d7f022d36,B
+recPSTGXK3P39yNYT,Physics,Quantum Mechanics,B,B,True,207.95,544a8a9a71a7,B
+recPzW1WqRnPs57D6,Physics,Quantum Mechanics,B,B,True,258.46,e7eaf524b95f,B
+recQ8oxSY2aCwFRS8,Physics,High-energy particle physics,A,,False,600.0,,
+recQiWOxhkXRz9NVE,Chemistry,Chemistry (general),B,,False,600.0,,
+recRTiyaRymerDJ4y,Physics,Physics (general),C,C,True,247.39,023bbd27edc4,C
+recRgabRzMaEoBRcM,Chemistry,Organic Chemistry,C,,False,600.0,,
+recS48OsU6kVadBPW,Physics,Relativistic Mechanics,B,B,True,259.13,8348b31f35e7,B
+recSBcGLPatKb3Ygu,Physics,Physics (general),C,C,True,471.64,cab8bd6bab0b,C
+recTs7qzfJs6kfLUK,Biology,Molecular Biology,C,C,True,433.55,c0e0be6592c2,C
+recUBgVlkKzcRPDdK,Biology,Molecular Biology,A,D,False,280.93,e70a52a47207,D
+recUOePh79cp4T2Bg,Chemistry,Organic Chemistry,C,,False,600.0,,
+recV1nqYQvpII94oC,Physics,Electromagnetism and Photonics,B,B,True,289.12,1396eba0c312,B
+recVEXvhYxAhELVqB,Chemistry,Organic Chemistry,C,B,False,495.84,5d70767ee883,"Based on the reasoning:
+Case for B: 2-methyl-3-styryloxirane. This option is plausible if the starting material contains a methyl group on the epoxide ring and a styryl group, which could rearrange to form the observed ketone. However, the molecular formula of 2-methyl-3-styryloxirane is $C_{11}H_{1"
+recVvpD8miVjmmyfe,Biology,Molecular Biology,A,,False,600.0,,
+recWPMm91mGDLXONm,Chemistry,Organic Chemistry,B,,False,600.0,,
+recWxGU8Q4YReJ1tb,Chemistry,Organic Chemistry,D,,False,600.0,,
+recWzUUYBN0NuXO2k,Chemistry,Chemistry (general),C,C,True,583.27,a65e16ab8f8a,C
+recXsuOHRBLcyenF2,Physics,Physics (general),C,C,True,188.37,f68bd7c28fdd,C
+recXvQ6gWAmyakrpD,Physics,Astrophysics,B,B,True,554.48,1eed8c18d08d,B
+recYA3LPsCvF1fTMI,Chemistry,Organic Chemistry,D,,False,600.0,,
+recYOzCsevNz61Lyn,Chemistry,Chemistry (general),A,A,True,283.65,7a3d3e30253f,A
+recYt8xx80OTyDsL0,Biology,Molecular Biology,B,B,True,178.45,30b47b81bb79,B
+recZ13cwgDQf9jRd9,Chemistry,Organic Chemistry,D,,False,600.0,,
+recZSGUkn56v9kEp1,Chemistry,Organic Chemistry,A,,False,600.0,,
+recZWeueB7lSPR6wN,Chemistry,Organic Chemistry,C,,False,600.0,,
+recZbxrocrxh9YENH,Chemistry,Chemistry (general),C,,False,600.0,,
+recZdZxsN0AxDx0pB,Biology,Molecular Biology,B,B,True,272.48,6e89fea1d803,B
+recZt4x514UQNnsgy,Chemistry,Organic Chemistry,B,,False,600.0,,
+reca44yABeO2fx7UB,Chemistry,Organic Chemistry,C,,False,600.0,,
+recaXdGn3FAIkxLGM,Physics,Physics (general),B,,False,600.0,,
+recafnH3RRnMBXEb1,Biology,Molecular Biology,B,B,True,237.43,3deecbc1d952,B
+recakFKZioXUuldcd,Chemistry,Organic Chemistry,B,,False,600.0,,
+recb2M22zaD3tL6Qc,Chemistry,Chemistry (general),B,,False,600.0,,
+recb4cGsC6BJUCU3V,Chemistry,Organic Chemistry,C,,False,600.0,,

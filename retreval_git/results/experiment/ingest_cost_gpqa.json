@@ -1,0 +1,46 @@
+{
+  "markdown": {
+    "backend": "markdown",
+    "write_seconds": 0.0362,
+    "read_seconds": 0.0,
+    "write_count": 71,
+    "read_count": 0,
+    "avg_write_ms": 0.51,
+    "avg_read_ms": 0.0,
+    "storage_bytes": 70562,
+    "num_entries": 70
+  },
+  "git": {
+    "backend": "git",
+    "write_seconds": 1.0803,
+    "read_seconds": 0.0,
+    "write_count": 70,
+    "read_count": 0,
+    "avg_write_ms": 15.433,
+    "avg_read_ms": 0.0,
+    "storage_bytes": 196041,
+    "num_entries": 70
+  },
+  "vector": {
+    "backend": "vector",
+    "write_seconds": 2.1276,
+    "read_seconds": 0.0,
+    "write_count": 70,
+    "read_count": 0,
+    "avg_write_ms": 30.394,
+    "avg_read_ms": 0.0,
+    "storage_bytes": 671908,
+    "num_entries": 70
+  },
+  "graph": {
+    "backend": "graph",
+    "write_seconds": 0.0097,
+    "read_seconds": 0.0,
+    "write_count": 70,
+    "read_count": 0,
+    "avg_write_ms": 0.138,
+    "avg_read_ms": 0.0,
+    "storage_bytes": 188870,
+    "num_entries": 70
+  }
+}

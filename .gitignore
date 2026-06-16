@@ -1,0 +1,64 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets
+.env
+*.env
+*.env.*
+
+# Test caches
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Run artifacts (large, ephemeral — re-run to generate)
+v2/runs/
+v2/runs_*/
+v2/demos/_crash_runs/
+orchestra/runs/
+orchestra/runs_q25/
+
+# Model weights / HF cache
+*.bin
+*.safetensors
+*.gguf
+hf_cache/
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+.cache/Tectonic/
+
+# ChromaDB / vector store data
+chroma_db/
+*.chroma

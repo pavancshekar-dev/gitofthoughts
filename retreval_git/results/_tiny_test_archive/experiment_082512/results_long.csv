@@ -1,0 +1,6 @@
+benchmark,backend,agent,problem_id,domain,expected,predicted,passed,wall_seconds,steps
+gpqa,none,vanilla,rec0wZvZgiz320KRs,Physics,C,C,True,39.85,1
+gpqa,markdown,vanilla,rec0wZvZgiz320KRs,Physics,C,C,True,39.24,1
+gpqa,git,vanilla,rec0wZvZgiz320KRs,Physics,C,C,True,38.29,1
+gpqa,vector,vanilla,rec0wZvZgiz320KRs,Physics,C,C,True,36.65,1
+gpqa,graph,vanilla,rec0wZvZgiz320KRs,Physics,C,C,True,37.75,1

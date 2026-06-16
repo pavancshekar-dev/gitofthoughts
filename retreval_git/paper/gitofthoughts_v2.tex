@@ -1,0 +1,814 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[margin=0.75in,columnsep=0.28in]{geometry}
+\usepackage{times}
+\usepackage{booktabs}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\graphicspath{{figs/}}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\usepackage[hidelinks]{hyperref}
+\usepackage{multirow}
+\usepackage{enumitem}
+\setlist{leftmargin=1.2em,topsep=2pt,itemsep=1pt}
+\usepackage{titlesec}
+\titlespacing*{\section}{0pt}{6pt}{3pt}
+\titlespacing*{\subsection}{0pt}{5pt}{2pt}
+\newcommand{\got}{\textsc{GitOfThoughts}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\setlength{\parskip}{1pt}
+
+\title{\vspace{-2.5em}\textbf{GitOfThoughts: Version-Controlled Reasoning Trees\\ for Auditable LLM Agents}\\[3pt]
+\large\textit{An honest study of git as a memory substrate, and what actually moves accuracy}}
+\author{The GitOfThoughts Project\thanks{Author names withheld for arXiv preprint;
+correspondence via the project repository.}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\small
+LLM reasoning is ephemeral: chain-of-thought dies with the context window,
+tree-of-thoughts prunes its explorations into the void, and reflexion buffers carry no
+provenance, no diff, no merge. Every other complex software process---code,
+infrastructure, data, ML experiments---has converged on version control; reasoning has
+not. We introduce \got{}, in which the agent's reasoning tree \emph{is} a git
+repository: each scored thought is a commit, \code{git notes} carry scores, tags mark
+validation, branches separate session from memory, and retrieval is
+\code{git log -{}-grep}/\code{-S} over the agent's own history. This yields provenance,
+deterministic replay, three-way \emph{merge} of two agents' experience, and
+cryptographic reproducibility at near-zero engineering cost---properties no flat file,
+vector index, or database supplies.
+
+Our larger contribution is a deliberately \emph{honest}, multi-benchmark, multi-model,
+pre-registered study of \emph{what actually moves accuracy}, and the answer is a
+disciplining negative result. We factor memory behind one \code{MemoryBackend}
+interface, compare five substrates \{none, markdown, vector, graph, git\} under an
+identical \emph{study$\to$ingest$\to$test} protocol, wire memory inside the agent for
+cross-problem (GPQA-Diamond) and cross-episode (\textbf{ScienceWorld}) transfer, and
+ablate test-time architectures.
+\textbf{(1) No memory substrate reliably improves accuracy \emph{on novel problems}.} A
+$+15$\,pp git trend on GPQA ($n{=}40$) did \emph{not} survive a pre-registered
+$n{\approx}100$ replication (git $+1.0$, ranking reshuffled); the null holds on a second
+backbone (Qwen2.5-7B-Instruct) and at \textbf{MATH-500 with $n{=}500$}. But the null is
+\emph{regime-dependent}: a similarity sweep locates a threshold $\tau{\approx}0.8$ above
+which a \emph{near-duplicate} retrieved case lifts accuracy by $+12$--$13.5$\,pp (CIs clear
+zero), while the same-subject/disjoint exemplars that standard benchmarks pose give
+nothing---which \emph{explains} the null and \emph{bounds} when memory pays off (recurring
+workloads, not novel ones). The threshold marks \emph{copyability}, not method: a
+same-method/different-number exemplar helps neither the 7B ($-4.1$\,pp, ns) nor---in a
+pre-registered stronger-model test---a $4.5\times$ larger Qwen2.5-32B
+($-3.6$\,pp $[-8.7,+1.5]$, ns), \emph{even as that model's gain from near-duplicates
+more than doubles} ($+22.5$--$+28.5$\,pp*): scale steepens the copyability step without
+turning retrieved worked examples into transferable method.
+\textbf{(2) The only lever that significantly moves accuracy is test-time sampling}:
+self-consistency on MATH-500 gives $+3.4$\,pp $[+0.6,+6.2]$ ($n{=}500$), while
+retrieval, static few-shot, and every memory substrate sit within noise.
+\textbf{(3) Relevance does not rescue memory}: \emph{forcing} same-subject retrieval did
+not beat unconstrained semantic retrieval---refuting our own ``relevance drives
+transfer'' hypothesis---and online accumulating memory shows no learning curve.
+\textbf{(4)} \got{}'s own headline (47.0\% vs.\ 33.0\% on GPQA-Diamond, Qwen3.5-9B)
+comes from MCQ-aware expansion and a larger compute budget, \emph{not} from git or
+memory---we say so explicitly.
+The honest conclusion: the value of git-as-substrate is auditability, provenance,
+diff/merge, and reproducibility \emph{at accuracy parity}, while the real accuracy
+levers are test-time sampling and base-model strength. We document a measurement bug we
+caught, a result we retracted, and a hypothesis we refuted, to model the evaluation
+standard we hold ourselves to.
+\end{abstract}
+
+\section{Introduction}
+Modern software engineering rests on a substrate so universal it is invisible: every
+change to a non-trivial codebase is an immutable, parent-linked, content-addressed
+object in a version-control system. The same holds for infrastructure (Terraform
+state), scientific data (DVC), and ML experiments (MLflow). Reasoning is the
+remaining outlier. When a chain-of-thought prompt expires, its steps are gone; when
+a tree-of-thoughts agent prunes a branch, the pruned reasoning leaves no record; when
+Reflexion writes a self-criticism, that buffer has no diff, no merge, no signed
+author, no way for a third party to verify what the agent thought happened.
+
+We argue ephemerality is a structural blocker, not a cosmetic one: it blocks
+\emph{reproducibility} (replaying ``what did the agent think at step 17''),
+\emph{audit} (detecting train--test leakage or gold memorization),
+\emph{memory transfer} (combining two agents' experience), and \emph{incident review}
+(retracing a confident wrong answer means re-running it, not reading its history).
+
+\paragraph{Contributions.}
+\begin{enumerate}[label=(\arabic*)]
+\item \textbf{Mapping.} A one-to-one correspondence between reasoning-tree concepts and
+git primitives---node$\leftrightarrow$commit, score$\leftrightarrow$note,
+outcome$\leftrightarrow$tag, path$\leftrightarrow$branch, cross-session
+memory$\leftrightarrow$long-lived branch (\S\ref{sec:design}).
+\item \textbf{Git-native memory API.} Retrieval implemented entirely with stock
+\code{git log -{}-grep}, \code{git log -S} (pickaxe), and tag filtering---no vector
+store, no embedding index, no bespoke schema (\S\ref{sec:memory}).
+\item \textbf{Empirical demonstration.} On GPQA-Diamond with Qwen3.5-9B, \got{} attains
+47.0\% vs.\ 33.0\% (vanilla) and 34.0\% (5$\times$ self-consistency) (\S\ref{sec:gpqa}).
+\item \textbf{Audit-via-git.} The paper's own fairness audit is performed with
+\code{git log -S}---the same primitive an external reviewer would use (\S\ref{sec:audit}).
+\item \textbf{\emph{(New)} Substrate comparison.} A pluggable \code{MemoryBackend}
+interface and a controlled transfer protocol that compares git against markdown,
+vector, and graph stores (and a no-memory ablation) on GPQA-Diamond \emph{and}
+MATH-500, measuring accuracy, transfer gain, retrieval relevance, and cost
+(\S\ref{sec:backends}).
+\item \textbf{\emph{(New)} Memory inside the agent, interactive transfer.} The four
+substrates wired into the agent and evaluated on cross-problem GPQA and cross-episode
+\textbf{ScienceWorld} (a text interactive benchmark); honest learning-curve and
+bootstrap-CI analysis (\S\ref{sec:agentmem}).
+\item \textbf{\emph{(New)} Architecture iteration.} A first-principles search over
+test-time architectures (self-consistency, argue-each-option, single-revision,
+verifier best-of-$N$) showing none beat greedy CoT for this model on GPQA
+(\S\ref{sec:archit}).
+\item \textbf{\emph{(New)} Scale, ablation, and cross-model robustness.} MATH-500 at
+$n{=}500$ with mechanism-isolating ablations (static-few-shot, content, and a
+\emph{subject-filtered} arm that refutes our own relevance hypothesis), an online
+learning-curve test, and a second backbone (Qwen2.5-7B-Instruct)---establishing that
+\emph{(i)} self-consistency is the only significant accuracy lever and \emph{(ii)} the
+memory null is robust across models, benchmarks, regimes, and scale (\S\ref{sec:scale}).
+\item \textbf{\emph{(New)} Where the null breaks---and what it is made of.} A similarity
+sweep locating a \emph{copyability} threshold $\tau{\approx}0.8$ (near-duplicate
+retrieval $+12$--$13.5$\,pp*, disjoint exemplars nothing); a method-transfer arm showing
+the gain is \emph{answer-retrieval}, not method abstraction; and a \emph{pre-registered}
+$4.5\times$ stronger-backbone replication (Qwen2.5-32B) showing model scale does not
+unlock method-transfer (\S\ref{sec:scale}).
+\end{enumerate}
+
+\paragraph{What \got{} is not.} We claim no new tree-search algorithm; the outer
+tree-of-thoughts and inner ReAct loops are minimum-sufficient plumbing. We do not
+claim git is the \emph{only} valid substrate---only that it is the most mature,
+widely available, and operationally rich content-addressed store already deployed at
+billion-developer scale. \emph{Slogan: reasoning is the last unversioned software
+process; \got{} runs \code{git init} on it.}
+
+\section{Related Work}
+\textbf{Iterative reasoning.} ReAct, Reflexion, Self-Refine, and self-consistency
+enrich single-question traces but keep them in transient in-memory structures that
+vanish at episode end and expose no transfer operation. \textbf{Tree search.}
+Tree-of-Thoughts, LATS, RAP, and ReAcTree extend search with reflection, MCTS, or
+hierarchy, but the tree is a Python object freed at exit. \textbf{Long-term memory.}
+Voyager (skill library), Generative Agents (embedded observation stream), MemoryBank
+and MemGPT (cross-episode streams), and TextGrad (textual gradients) all use bespoke
+side stores. \got{} differs in substrate: its memory is the reasoning DAG itself,
+stored in a content-addressed VCS. \textbf{Version control as substrate.} DVC and
+MLflow version datasets, artifacts, and configs; \got{} pushes one level deeper and
+versions the reasoning \emph{trace}. To our knowledge no prior work treats the commit
+log of an LLM agent as its runtime memory, nor empirically compares a VCS against
+vector/graph stores \emph{as a reasoning-memory substrate}---the gap this version closes.
+\textbf{Memory-augmented agents \& interactive benchmarks.} Reflexion and CLIN use a
+flat textual buffer; Generative Agents and ExpeL use a vector store; A-MEM/Mem0 add
+graph structure---we map these to our \{markdown, vector, graph\} arms and add git as a
+versioned substrate. We evaluate on ScienceWorld, the text interactive science benchmark
+where SwiftSage, Reflexion, and CLIN report cross-episode learning. \textbf{Test-time
+scaling.} Self-consistency, multi-agent debate, and best-of-$N$/verifier selection trade
+compute for accuracy; recent work finds debate mainly improves individual predictions
+while \emph{adjudication} is the hard part---consistent with our selector-is-the-bottleneck
+result.
+
+\section{Design: Reasoning as a Versioned DAG}\label{sec:design}
+\begin{figure}[t]\centering
+\includegraphics[width=\columnwidth]{fig_gitdag.png}
+\caption{\textbf{The reasoning tree \emph{is} a git repository.} Each scored thought is a
+commit; \code{git notes} carry scores; \code{git tag} marks the validated best child;
+the winner merges to \code{main}; an answer-free lesson is committed to a long-lived
+\code{memory} branch, and retrieval is \code{git log -{}-grep}/\code{-S} over that
+history. Provenance, replay, diff, and three-way merge come for free from the
+substrate.}\label{fig:gitdag}
+\end{figure}
+The starting observation is that a reasoning tree shares every structural invariant
+git was designed for: immutable nodes, parent links, content addressing by hash,
+labelling, branching, and search (Table~\ref{tab:map}). Every property git provides---
+immutable history, distributed replication, cryptographic verifiability, three-way
+merge, content-defined dedup, and decades of tooling---becomes a property of the
+reasoning trace at near-zero engineering cost.
+
+\begin{table}[t]\centering\small
+\caption{Reasoning concept $\leftrightarrow$ git primitive.}\label{tab:map}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Reasoning concept & git primitive \\
+\midrule
+Scored reasoning node & commit \\
+Node identity & SHA-1 commit hash \\
+Refinement / parent & commit parent edge \\
+Combined score & \code{git notes} \\
+Validation outcome & \code{git tag} (\code{success\_*}, \code{failed\_*}) \\
+Exploration path & branch \\
+Session vs.\ cross-session & \code{master} vs.\ \code{memory} \\
+Keyword retrieval & \code{git log -{}-grep} \\
+Content retrieval & \code{git log -S} (pickaxe) \\
+Cross-agent merge & \code{git fetch} \& \code{git merge} \\
+Reproducible artefact & \code{git bundle} \\
+Signed trace & \code{git commit -S} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Why not a database? (now answered empirically)}\label{sec:whynotdb}
+A natural objection is that SQLite, an append-only JSONL log, or a vector store could
+play the same role. The first draft answered this \emph{qualitatively}: git uniquely
+provides native tags/refs, a battle-tested three-way merge, signed provenance, content
+addressing (bit-identical reproduction), free pack-file dedup, and an unmatched
+tooling ecosystem. Those arguments stand, but they are about \emph{operational}
+properties. They leave the empirical question open: holding the agent fixed and
+swapping only the memory substrate, \emph{does git retrieve priors as usefully as a
+semantic index, and at what cost?} Section~\ref{sec:backends} answers this directly
+with a five-way backend comparison; the qualitative axes above are then read as the
+reasons to prefer git \emph{when accuracy is comparable}.
+
+\section{Reasoning Pipeline}\label{sec:pipeline}
+The search machinery that produces the nodes is conventional. \textbf{Outer loop:}
+a depth-1, branching-factor-4 tree-of-thoughts; for MCQ the four root children are
+the four candidate answers (A/B/C/D) and the model argues for each---MCQ-aware
+expansion was the largest single accuracy lever. \textbf{Inner loop:} each node runs a
+ReAct loop (\code{REACT\_MAX\_STEPS}=3) with a calculator, a \code{sympy} solver, and a
+\code{pulp} LP solver; \code{web\_search} is disabled under \code{GPQA\_MODE=1}.
+\textbf{Scoring:} $s = 0.6\,s_\mathrm{local} + 0.4\,s_\mathrm{cross}$; the best child
+is validated, tagged \code{success/best} or \code{failed}, and at most one
+re-expansion is allowed with typed-failure context. The score-and-tag step is exactly
+where \got{} deviates from vanilla tree-of-thoughts.
+
+\section{Git-Native Memory}\label{sec:memory}
+Each problem is solved in its own ephemeral repo at
+\code{results/git\_trees/\{id\}/}. A commit-on-score hook writes four files per node
+(\code{thought.md}, \code{scores.json}, \code{trace.jsonl}, \code{metadata.json}),
+commits with a structured message, attaches a \code{git note} with the score, and
+tags the outcome. The \code{master} branch accumulates the session tree; a long-lived
+\code{memory} branch holds cross-problem insights. Retrieval uses only stock git:
+keyword (\code{-{}-grep}), content (\code{-S} pickaxe), outcome filter
+(\code{git tag -l 'success\_*'}), and frontier (\code{git log master..memory}),
+ranked by a confidence-weighted score
+$\rho = \alpha s_\mathrm{comb} + \beta\,\text{tag} + \gamma\,\text{recency}$
+($\alpha{=}0.7,\beta{=}0.2,\gamma{=}0.1$).
+
+\section{Auditability Properties}\label{sec:audit}
+These are consequences of the substrate, not added engineering.
+\textbf{Replayability:} any SHA reconstructs a full reasoning state via
+\code{git checkout}. \textbf{Incident review:}
+\code{git diff success\_X failed\_Y -- thought.md} gives a line-level diff over actual
+reasoning text. \textbf{Mergeable memory:} \code{git fetch peer \&\& git merge
+peer/memory} synchronises two agents' experience, surfacing conflicts for
+adjudication. \textbf{Searchable archives:} 10{,}000 sessions are 10{,}000 repos,
+queryable with one shell loop. \textbf{Fairness via \code{git log -S}:} we audit the
+GPQA run with the framework's own primitive---\code{git log --all -S"answer is
+\$GOLD"} returns zero hits across 30 sessions; \code{-S"expected\_answer"} returns
+zero in metadata; the SHA-256 shuffle is bit-identical across processes
+(Table~\ref{tab:audit}).
+
+\begin{table}[t]\centering\small
+\caption{Fairness audit (GPQA-Diamond). Each row is one git invocation.}\label{tab:audit}
+\begin{tabular}{@{}lc@{}}
+\toprule
+Check & Result \\
+\midrule
+Same gold letters across 3 arms? & 100/100 \\
+\code{expected\_answer} in any commit? & 0 hits \\
+Verbatim gold letter in any trace? & 0/30 \\
+Fresh-memory per question? & verified \\
+Random-seed determinism (re-run)? & bit-identical \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Experiment 1: Headline GPQA-Diamond}\label{sec:gpqa}
+We evaluate on GPQA-Diamond (graduate-level, Google-proof MCQ). Qwen3.5-9B (BF16)
+served via vLLM on one NVIDIA L40S 46\,GB; prefix caching, eager mode, temperature
+0.3; same model for all arms. \textbf{Arms:} \emph{vanilla} (single call, 60\,s cap);
+\emph{v3} (tree-of-thoughts + scoring/memory, no git hook, 5$\times$ self-consistency,
+180\,s cap); \emph{\got{}} (\S\ref{sec:pipeline}--\ref{sec:memory}, 600\,s cap).
+Fresh-memory mode on all memory arms denies \got{} any cross-problem advantage---a
+conservative choice. Table~\ref{tab:gpqa} reports the result: same model, same data,
+only the record-keeping differs. Of the 53 misses, 46 are timeouts; on the 54
+completed questions accuracy is 87.0\% (47/54), indicating the residual gap is
+compute-bound, not capability-bound. The gain is concentrated in Physics
+(+49\,pp) and Biology (+25\,pp); Chemistry regresses ($-$14\,pp) due to wall-clock
+starvation on long synthesis chains.
+
+\begin{table}[t]\centering\small
+\caption{GPQA-Diamond headline (Qwen3.5-9B, 100 questions).}\label{tab:gpqa}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Arm & Accuracy & Wall time & Per-Q \\
+\midrule
+Vanilla & 33.0\% & 72\,s & 0.7\,s \\
+v3 (5$\times$ SC) & 34.0\% & 3.6\,h & 127.9\,s \\
+\got{} & \textbf{47.0\%} & 13.1\,h & 469.8\,s \\
+\got{} (completed) & \textbf{87.0\%} & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Experiment 2: Is Git a Good Substrate?}\label{sec:backends}
+Experiment~1 shows the \got{} \emph{system} helps; it does not show that \emph{git}
+is the right memory substrate---the headline even runs with cross-problem memory
+\emph{disabled}. This section isolates the substrate.
+
+\subsection{A pluggable \code{MemoryBackend}}
+Every memory read/write in the agent flows through one object. We define a
+\code{MemoryBackend} interface (\code{add\_insight/failure/success},
+\code{get\_relevant}, \code{get\_summary}, cost meters) with safe no-op defaults, and
+inject the chosen backend with a one-line change---tool code is untouched. Five
+implementations:
+\begin{itemize}
+\item \textbf{none} --- no cross-problem memory (ablation control).
+\item \textbf{markdown} --- a human-readable \code{memory.md} with Jaccard/embedding
+dedup and confidence weighting (the project's original store).
+\item \textbf{git} --- one shared repo; insights are commits on a \code{memory}
+branch; retrieval is \code{git grep} over entry content (\S\ref{sec:memory}).
+\item \textbf{vector} --- \code{all-MiniLM-L6-v2} embeddings (CPU) in a Chroma index
+with cosine NN retrieval and domain filter.
+\item \textbf{graph} --- a \code{networkx} lesson/concept graph; retrieval is
+spread-activation over concept co-occurrence (associative, not nearest-neighbour).
+\end{itemize}
+
+\begin{figure*}[t]\centering
+\includegraphics[width=0.92\textwidth]{fig_pipeline.png}
+\caption{\textbf{The controlled, leakage-audited transfer protocol.} Every backend
+ingests \emph{identical}, answer-free study lessons; only the substrate changes (a
+one-line swap). Test problems are disjoint and see read-only memory; every $\Delta$ vs.\
+\code{none} is a paired bootstrap 95\% CI. Across both benchmarks, two models, and up to
+$n{=}500$, \emph{no substrate's CI clears zero}.}\label{fig:pipeline}
+\end{figure*}
+
+\subsection{Controlled study$\to$ingest$\to$test protocol}
+To isolate \emph{retrieval} from write-path noise, all backends ingest \emph{identical}
+knowledge. Per benchmark: (i) \textbf{study}---solve $K$ study problems and distill
+one generalizable, answer-free lesson each into a shared \code{lessons.jsonl};
+(ii) \textbf{ingest}---every backend replays the same lessons; (iii) \textbf{test}---
+solve $M$ held-out problems with each backend injected \emph{read-only}, so every test
+problem sees exactly the ingested study memory. Splits are deterministic, domain-
+stratified (study and test share domains, enabling transfer), and disjoint (audited:
+zero overlap). We run two agents over each backend: a single-shot retrieval-augmented
+solver (\emph{vanilla-mem}, primary, large $M$) and the full \got{} tree agent
+(secondary, small $M$). Benchmarks: GPQA-Diamond and MATH-500.
+
+\subsection{Cost characterization (measured)}
+Table~\ref{tab:cost} reports per-backend write latency, read latency, and storage,
+measured on the GPQA study set (40 lessons). The cost structure is sharply
+differentiated and matches intuition: graph and markdown writes are sub-millisecond;
+git pays $\sim$15\,ms per write for a commit; the vector backend pays an embedding
+cost. At read time the lexical/associative stores (markdown, graph) are near-free,
+while git's \code{grep}-over-history and the vector index's ANN query cost tens of
+milliseconds. Storage spans an order of magnitude. These numbers make the
+operational trade-off concrete: git's cost is real but small in absolute terms
+($\sim$15\,ms/write, $\sim$0.2\,MB for 40 lessons) and buys the provenance, diff,
+merge, and audit properties of \S\ref{sec:audit} that no other backend offers.
+
+\begin{table}[t]\centering\small
+\caption{Per-backend cost (GPQA, 40 ingested lessons). Read latency from the
+retrieval micro-benchmark over held-out test queries.}\label{tab:cost}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Backend & Write (ms) & Read (ms) & Storage \\
+\midrule
+none     & ---   & ---    & 0 \\
+markdown & 0.51  & 0.00   & 69\,KB \\
+graph    & 0.14  & 0.35   & 184\,KB \\
+git      & 15.4  & 48.0   & 191\,KB \\
+vector   & 30.4  & 20.3   & 656\,KB \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=\columnwidth, height=4.2cm,
+  ybar=1.5pt, bar width=5pt,
+  ymode=log, ymin=0.05, ymax=120,
+  symbolic x coords={markdown,graph,git,vector},
+  xtick=data, x tick label style={font=\footnotesize},
+  ylabel={ms (log)}, ylabel style={font=\footnotesize},
+  ytick={0.1,1,10,100}, yticklabel style={font=\footnotesize},
+  legend style={font=\footnotesize,at={(0.02,0.97)},anchor=north west,draw=none,fill=none},
+  enlarge x limits=0.18, tick style={draw=none},
+]
+\addplot[fill=blue!55,draw=none] coordinates {(markdown,0.51)(graph,0.14)(git,15.4)(vector,30.4)};
+\addplot[fill=orange!75,draw=none] coordinates {(markdown,0.06)(graph,0.35)(git,48)(vector,20.3)};
+\legend{write/entry, read/query}
+\end{axis}
+\end{tikzpicture}
+\caption{Per-backend write and read latency (log ms), measured on the GPQA study set.
+Lexical/associative stores (markdown, graph) are near-free; git pays a commit cost on
+write and a \code{grep}-over-history cost on read; the vector index pays an embedding
+cost. Absolute costs remain small ($<$50\,ms).}\label{fig:cost}
+\end{figure}
+
+\subsection{Accuracy, transfer, and retrieval relevance}
+Table~\ref{tab:transfer} reports, per backend, test accuracy and the transfer gain
+$\Delta = \text{acc(backend)} - \text{acc(none)}$ with paired 95\% bootstrap
+confidence intervals ($n{=}40$/cell), for the primary vanilla-mem agent. We
+pre-registered three hypotheses: (H1) accumulated memory beats \code{none}, more so on
+MATH-500 (recurring techniques) than GPQA; (H2) semantic backends (vector/graph) beat
+lexical ones (markdown/git-grep); (H3) git's value is the \emph{engineering}
+trade-off---provenance, audit, mergeability---at accuracy \emph{comparable} to the best
+backend, not top raw retrieval.
+
+\paragraph{Findings (honest).} The data discipline all three.
+\textbf{H1 is not supported at this scale}: distilled cross-problem memory yields no
+reliable gain. On GPQA every CI includes zero; on MATH-500 \emph{every} backend lands
+$2.5$--$5$\,pp \emph{below} the no-memory baseline (CIs touching or just crossing
+zero)---i.e.\ the no-memory control wins outright on MATH-500. \textbf{H2 has only a
+weak, GPQA-local signal}: the vector backend is the single positive cell ($+10$\,pp,
+$62.5\%$ vs.\ $52.5\%$), but its CI $[-2.5,+22.5]$ does not clear zero at $n{=}40$, so
+we report it as a \emph{trend, not a result}; lexical (markdown), \code{git}-grep, and
+associative (graph) retrieval are flat-to-negative everywhere. \textbf{H3 is
+supported}: \code{git} is statistically indistinguishable from the best backend on
+accuracy on both benchmarks ($\Delta=-2.5$ GPQA, $-5.0$ MATH, CIs overlapping every
+other backend), while being the \emph{only} substrate that supplies the auditability
+properties of \S\ref{sec:audit}. The cost it pays for them is modest and, notably, its
+read latency ($48$\,ms) is the same order as the embedding index's ($20$\,ms).
+
+\paragraph{Interpretation.} The honest conclusion is that the value of git in
+\got{} is the \emph{within-problem auditable substrate} (Experiment~1) and its
+operational properties---\emph{not} a cross-problem retrieval advantage, which no
+backend, git included, reliably delivers from short distilled lessons at this scale.
+This refines rather than rescues the ``why not a database'' argument:
+\S\ref{sec:whynotdb}'s axes are the right reasons to choose git \emph{because no
+substrate buys accuracy here}, so the operational properties become the deciding
+factor. Two confounds bound the claim: lessons were one-shot text distillations
+(richer episodic memory may transfer better), and $n{=}40$ leaves $\pm{\sim}12$\,pp
+of slack---only an effect larger than the vector trend would survive. We see this
+null-leaning result as a useful correction to the ``memory always helps'' folklore.
+
+\begin{table}[t]\centering\small
+\caption{Transfer gain $\Delta$ vs.\ \code{none} (vanilla-mem agent, $n{=}40$/cell,
+paired bootstrap 95\% CI). Baselines: GPQA \code{none}=52.5\%, MATH-500
+\code{none}=57.5\%.}\label{tab:transfer}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Benchmark & Backend & Acc.\ & $\Delta$ (pp) [95\% CI] \\
+\midrule
+\multirow{4}{*}{GPQA}
+ & markdown & 52.5\% & $+0.0$ \;[$-12.5,+12.5$] \\
+ & git      & 50.0\% & $-2.5$ \;[$-15.0,+10.0$] \\
+ & vector   & \textbf{62.5\%} & $\mathbf{+10.0}$ \;[$-2.5,+22.5$] \\
+ & graph    & 50.0\% & $-2.5$ \;[$-12.5,+7.5$] \\
+\midrule
+\multirow{4}{*}{MATH-500}
+ & markdown & 55.0\% & $-2.5$ \;[$-10.0,+5.0$] \\
+ & git      & 52.5\% & $-5.0$ \;[$-12.5,+0.0$] \\
+ & vector   & 52.5\% & $-5.0$ \;[$-12.5,+0.0$] \\
+ & graph    & 52.5\% & $-5.0$ \;[$-12.5,+0.0$] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Experiment 3: Memory Inside the Agent (GPQA + ScienceWorld)}\label{sec:agentmem}
+Experiment~2 used a single-shot retrieval-augmented solver. Here we wire the same four
+backends \emph{inside} the \got{} agent (lessons retrieved into the node prompt;
+distilled, answer-free lessons written after each problem/episode) and test two transfer
+regimes. \textbf{Cross-problem (GPQA-Diamond, $n{=}40$, read-only frozen study memory):}
+distilled lessons from 30 disjoint study problems, scored post-hoc, zero empty
+predictions (no extraction artifact). \textbf{Cross-episode (ScienceWorld, $n{=}66$/arm):}
+a text interactive science benchmark; one episode = an observe$\to$act loop ($\le$40
+steps) scored $0$--$100$ by the environment; memory accumulates sequentially within an
+arm so the per-episode learning curve is the signal. A uniform action-mask scaffolding
+(defer the one-shot \code{focus} action until after exploration) is applied to all arms
+equally---it makes the base 9B non-degenerate but keeps absolute scores far below SOTA
+(SwiftSage $84.7$); we measure \emph{relative} memory benefit.
+
+\begin{table}[t]\centering\small
+\caption{Memory inside the agent, $\Delta$ vs.\ \code{none}, paired bootstrap 95\% CI.
+GPQA = accuracy (cross-problem); ScienceWorld = mean task score (cross-episode).}\label{tab:agentmem}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Benchmark & Backend & Score & $\Delta$ vs none [95\% CI] \\
+\midrule
+\multirow{4}{*}{GPQA ($n{=}40$)}
+ & none     & 57.5\% & baseline \\
+ & markdown & 50.0\% & $-7.5$ \;[$-25,+10$] \\
+ & vector   & 62.5\% & $+5.0$ \;[$-7.5,+17.5$] \\
+ & \textbf{git} & \textbf{72.5\%} & $+15.0$ \;[$-2.5,+32.5$] (trend) \\
+\midrule
+\multirow{4}{*}{GPQA ($n{=}98$)}
+ & none     & 57.1\% & baseline \\
+ & markdown & 62.2\% & $+5.1$ \;[$-5.1,+15.3$] \\
+ & vector   & 48.0\% & $-9.2$ \;[$-20.4,+2.0$] \\
+ & git      & 58.2\% & $+1.0$ \;[$-10.2,+11.2$] \\
+\midrule
+\multirow{4}{*}{ScienceWorld ($n{=}66$)}
+ & none     & 12.3\% & baseline \\
+ & markdown & 12.1\% & $-0.2$ \;[$-3.8,+3.0$] \\
+ & vector   & 13.2\% & $+0.9$ \;[$-1.7,+3.7$] \\
+ & git      & 13.9\% & $+1.5$ \;[$-0.5,+4.0$] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Findings (honest).} On GPQA at $n{=}40$, git showed the largest gain of any
+substrate ($+15$\,pp), but its CI just included zero, so we pre-registered it as a
+\emph{trend, not a result} and ran a confirmation at $n{\approx}100$. \textbf{The trend
+did not replicate.} At $n{=}98$ git collapses to $+1.0$\,pp $[-10.2,+11.2]$, and the
+backend ranking \emph{reshuffles} (markdown worst$\to$best $+5.1$, vector best$\to$worst
+$-9.2$, git best$\to\approx$none)---all CIs straddle zero. The instability of the ranking
+across samples is itself strong evidence that no substrate reliably helps GPQA
+cross-problem transfer at this scale/model; the $n{=}40$ $+15$ was small-sample luck.
+This is exactly the failure mode the pre-registered larger-$n$ check is meant to catch.
+On ScienceWorld, likewise, \textbf{no backend significantly beats no-memory}
+($\Delta\le1.5$\,pp, all CIs cross zero) and the cross-episode \textbf{learning curve does
+not emerge} (early$\to$late half: \code{none} $+4.1$, git $-0.5$, vector $-2.2$,
+markdown $-3.5$), plausibly a floor effect (the focus-gated 9B sits at $\sim$12\%). Across
+both regimes the honest conclusion is a \emph{null}: distilled cross-problem/-episode
+memory does not move accuracy for this model, and the case for git rests on auditability,
+not retrieval gain. Prerequisites to revisit it: a stronger base agent and larger $n$.
+
+\section{Experiment 4: Do Test-Time Architectures Help?}\label{sec:archit}
+Across Experiments 1--3 the selector/aggregator kept emerging as the bottleneck
+(\code{tree} confidence-selection $\approx$ single; voting helps MATH but not GPQA). We
+therefore iterated test-time architectures directly on fixed GPQA sets, paired against
+greedy chain-of-thought (CoT): self-consistency (majority vote over $N$ samples at
+several temperatures), \emph{argue-each-option} (build a case for each of A/B/C/D then
+adjudicate), \emph{single-revision} (answer then self-check once), and \emph{verifier
+best-of-$N$} (sample $N$, an LLM judge picks among disagreeing answers).
+
+\paragraph{Findings (honest).} The first lesson is methodological: \textbf{the $n{=}20$
+noise floor is $\pm10$\,pp}---greedy \code{single} itself swung $55\%\leftrightarrow65\%$
+across identical runs---so single-cycle deltas are noise and we refuse to crown a winner
+from them. With that discipline: \textbf{no test-time architecture reliably beats greedy
+single CoT}; self-consistency and single-revision can \emph{hurt} (sampling/over-editing
+breaks already-correct answers). The only \emph{stable qualitative} signal is that
+\textbf{verifier-based selection is ``safe''} (it rarely breaks a correct answer, unlike
+majority-vote/argue/revise). An $n{=}40$ confirmation gives greedy $52.5\%$ vs.\ verifier
+best-of-$N$ $55.0\%$: \textbf{$+2.5$\,pp ($+1$ problem) at $6.4\times$ the tokens}---within
+noise and not worth the cost. For a fixed model already near its competence ceiling,
+test-time compute is not the lever; memory and a stronger backbone are.
+
+\section{Experiment 5: Scaling the Memory Question---MATH-500 ($n{=}500$), Ablations, Cross-Model}\label{sec:scale}
+The memory nulls so far were at $n{=}40$--$98$ on a single backbone. We now test the
+question at the largest scale and on a second model, on the benchmark most favourable to
+memory: MATH-500, whose problems within a subject reuse \emph{transferable methods}
+(Vieta's, casework, telescoping), unlike GPQA's disjoint facts. Base model:
+Qwen2.5-7B-Instruct. Memory corpus: 2{,}000 disjoint MATH-\emph{train} problems with gold
+worked solutions (leakage-audited against the test set); retrieval top-3; answers scored
+with a \code{sympy}-hardened checker applied identically to every arm. We add three arms
+that turn the substrate comparison into a \emph{mechanism} test: \emph{static few-shot}
+(3 fixed exemplars---controls for ``having examples'' vs.\ ``retrieving relevant ones''),
+\emph{self-consistency} ($5\times$ majority vote---the standard test-time-compute lever),
+and three content/relevance ablations on the best retriever (full worked solution vs.\
+answer-only vs.\ answer-free lesson; and \emph{subject-filtered} retrieval).
+
+\begin{table}[t]\centering\small
+\caption{MATH-500, $n{=}500$, Qwen2.5-7B-Instruct. $\Delta$ vs.\ \code{none} (66.6\%),
+paired bootstrap 95\% CI; \textbf{*} = CI excludes 0.}\label{tab:math500}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Arm & Acc.\ & $\Delta$ vs none [95\% CI] \\
+\midrule
+none (zero-shot CoT)            & 66.6\% & baseline \\
+\textbf{sc5} (self-consistency) & \textbf{70.0\%} & $\mathbf{+3.4}$ \,[$+0.6,+6.2$]\,\textbf{*} \\
+static few-shot (3 fixed)       & 67.0\% & $+0.4$ \,[$-2.4,+3.4$] \\
+markdown (lexical)              & 66.8\% & $+0.2$ \,[$-2.6,+3.2$] \\
+vector (semantic)               & 68.2\% & $+1.6$ \,[$-1.4,+4.6$] \\
+git (\code{grep})               & 65.8\% & $-0.8$ \,[$-4.2,+2.4$] \\
+vector, subject-filtered        & 66.2\% & $-0.4$ \,[$-3.6,+2.8$] \\
+vector, answer-only             & 67.6\% & $+1.0$ \,[$-2.2,+4.2$] \\
+vector, answer-free lesson      & 66.2\% & $-0.4$ \,[$-3.4,+2.6$] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]\centering
+\begin{tikzpicture}
+\begin{axis}[
+  xbar, width=\columnwidth, height=5.6cm, xmin=-7.5, xmax=9,
+  symbolic y coords={git,lesson,subj,markdown,static,ansonly,vector,sc5},
+  ytick=data, yticklabels={git,lesson,subject,markdown,static,answer-only,vector,sc5},
+  y tick label style={font=\footnotesize},
+  xlabel={$\Delta$ accuracy vs.\ no-memory (pp)}, xlabel style={font=\footnotesize},
+  xtick={-6,-3,0,3,6}, xticklabel style={font=\footnotesize},
+  extra x ticks={0}, extra x tick labels={}, extra x tick style={grid=major,grid style={black,dashed}},
+  bar width=8pt, enlarge y limits=0.10, tick style={draw=none},
+  nodes near coords, nodes near coords style={font=\scriptsize},
+]
+\addplot+[draw=none,fill=blue!45,bar shift=0pt,error bars/.cd,x dir=both,x explicit]
+ coordinates {(-0.8,git)+-(3.3,3.3) (-0.4,lesson)+-(3.0,3.0) (-0.4,subj)+-(3.2,3.2)
+ (0.2,markdown)+-(2.9,2.9) (0.4,static)+-(2.9,2.9) (1.0,ansonly)+-(3.2,3.2)
+ (1.6,vector)+-(3.0,3.0)};
+\addplot+[draw=none,fill=green!55!black,bar shift=0pt,error bars/.cd,x dir=both,x explicit]
+ coordinates {(3.4,sc5)+-(2.8,2.8)};
+\end{axis}
+\end{tikzpicture}
+\caption{\textbf{What actually moves accuracy (MATH-500, $n{=}500$).} Per-arm $\Delta$
+vs.\ no-memory with paired bootstrap 95\% CIs; dashed line is zero. Only self-consistency
+(\code{sc5}, green) has a CI clearing zero; every memory substrate and the
+static-few-shot control sit within noise. Forcing same-subject retrieval (\code{subject})
+does not beat unconstrained \code{vector}---refuting relevance as the lever.}\label{fig:math}
+\end{figure}
+
+\paragraph{Findings (honest).} \textbf{Self-consistency is the only arm that
+significantly beats no-memory} ($+3.4$\,pp\,*); \emph{no} retrieval substrate does
+(Table~\ref{tab:math500}, Fig.~\ref{fig:math}). Three results pin down \emph{why}, and one refutes our own
+prior hypothesis. (a) \textbf{Relevance does not drive a gain}: \emph{forcing}
+same-subject retrieval (\code{vector, subject-filtered}, $-0.4$) did not beat
+unconstrained \code{vector} ($+1.6$). An earlier subgroup signal---``problems whose
+retrieved exemplar shares the subject score higher''---was \emph{confounded}:
+semantically-similar exemplars happen to share a subject, and forcing the subject label
+discards the better global match. We had hypothesised relevance was the lever; the
+controlled arm refutes it. (b) \textbf{Content barely matters}: full worked solution
+($+1.6$) $\approx$ answer-only ($+1.0$) $>$ distilled lesson ($-0.4$), all within noise---
+the model is not extracting transferable method from the exemplars. (c) \textbf{Having
+examples is not the lever}: static few-shot ($+0.4$) $\approx$ none. (d) \textbf{No
+online learning curve}: with a git memory that \emph{accumulates the agent's own
+verified solutions} across the 500-problem stream, accuracy by quartile is
+$70.4\to60.0\to67.2\to67.2\%$ (early$\to$late, slightly \emph{down}) even as
+subject-relevant retrievals grow---accumulating memory did not make the agent better.
+
+\paragraph{Where the null breaks: a recurrence / similarity sweep.} Every test so far
+lived in the \emph{disjoint-problem} regime. But systems that benefit from memory
+(support tickets, recurring bugs) have \emph{near-duplicate} past cases. We therefore vary
+the test$\leftrightarrow$memory \emph{similarity}: for $200$ hard (Level 4--5) seeds we
+inject a single worked example at four similarity tiers and measure $\Delta$ vs.\
+no-memory (baseline $53.0\%$; cosine via MiniLM). The result is the first \emph{positive}
+memory effect in this paper, and a clean characterization (Table~\ref{tab:recur}):
+a retrieved \emph{near-duplicate} or \emph{paraphrase} (cosine $\gtrsim 0.85$) gives
+$+12$ to $+13.5$\,pp ($95\%$ CIs clear zero), while a \emph{same-subject} or
+\emph{unrelated} example (cosine $\le 0.22$) gives nothing ($-2.5$, ns). Pooling by cosine,
+the gain clears zero \emph{only} in the top bin ($\ge 0.85$: $+12.7$\,[$+8.4,+17.3$]*).
+\textbf{Memory has a similarity threshold $\tau\approx0.8$}---which \emph{explains every
+prior null}: GPQA/MATH cross-problem exemplars sit at cosine $\sim0.1$--$0.5$, below
+$\tau$. It also \emph{bounds} when git-memory pays off: recurring/near-duplicate
+workloads, not novel problems. Crucially, the gain is \emph{copyability}, not method
+transfer: a dedicated method-transfer arm---memory $=$ a \emph{real} same-method,
+different-number problem (cosine $0.72$, a \emph{different} answer, so not copyable;
+$187/196$ memory answers differ from the test)---is null, $-4.1$\,[$-9.7,+1.5$]. So this
+model benefits from near-verbatim recurrence (the answer is essentially retrievable), not
+from abstracting a method out of a worked example. And even with the exact solution present
+the high-similarity tiers reach only $65\%$---the 7B does not blindly copy a retrieved
+answer either.
+
+\paragraph{Does a stronger model transfer method? (pre-registered).} The natural
+objection is that a 7B is simply too weak to exploit a retrieved method. We therefore
+re-ran the method-transfer protocol \emph{unchanged} on \textbf{Qwen2.5-32B-Instruct}
+(AWQ int4; the largest backbone our 46\,GB GPU serves), fixing the decision rule before
+the run: method-transfer is present iff the paired bootstrap 95\% CI of
+$\Delta(\text{method}-\text{none})$ clears zero; the test is valid only if the
+recurrence control stays positive and the baseline is below ceiling. Both validity
+conditions hold: the 32B is genuinely stronger (\code{none} $=60.7\%$ vs.\ the 7B's
+$54.6\%$ on the same seeds, far from ceiling), its memory items are equally
+non-copyable ($190/196$ memory answers differ from the test's), and the audits pass
+(0 empty predictions, median $20.9$\,s/solve). \textbf{Result: the null replicates
+almost exactly}---$\Delta = -3.6$\,[$-8.7,+1.5$] (core band $[0.60,0.85]$:
+$-2.4$\,[$-8.4,+3.6$]), vs.\ the 7B's $-4.1$\,[$-9.7,+1.5$]
+(Table~\ref{tab:recur}). The control does not merely pass---it \emph{amplifies}: the
+32B exploits near-verbatim memory far better than the 7B (identical
+$+28.5$\,[$+22.0,+35.0$]*, paraphrase $+22.5$\,[$+16.5,+29.0$]*, vs.\ the 7B's
+$+12.0$/$+13.5$*), reaching $86\%$ where the 7B plateaued at $65\%$, while same-subject
+and unrelated tiers stay null ($+0.5$/$+1.0$, ns).
+So the copyability threshold is not an artifact of a weak backbone: a $4.5\times$
+larger model also \emph{retrieves answers} rather than abstracting method from a single
+worked example. (AWQ int4 can shift the absolute level, not the paired within-model
+$\Delta$; the remaining open variable is a frontier-class model.)
+
+\begin{table}[t]\centering\small
+\caption{Similarity sweep \emph{and} method band, across model scale (MATH, $n{=}200$
+hard seeds; method band $n{=}196$ paired). $\Delta$ vs.\ no-memory per tier, paired
+bootstrap 95\% CI; \textbf{*}\,=\,CI excludes 0. Baselines (\code{none}): 7B $53.0\%$
+(sweep) / $54.6\%$ (method run); 32B $57.5\%$ (sweep) / $60.7\%$ (method run). The
+threshold does not move with scale---it \emph{steepens}: copyable tiers (cosine
+$\ge0.85$) pay more on the stronger model, the method band still pays
+nothing.}\label{tab:recur}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Tier (mean cosine) & $\Delta$ 7B [95\% CI] & $\Delta$ 32B [95\% CI] \\
+\midrule
+identical (1.00) & $\mathbf{+12.0}$\,[$+6.0,+18.0$]\,\textbf{*} & $\mathbf{+28.5}$\,[$+22.0,+35.0$]\,\textbf{*} \\
+paraphrase (0.95) & $\mathbf{+13.5}$\,[$+7.0,+20.0$]\,\textbf{*} & $\mathbf{+22.5}$\,[$+16.5,+29.0$]\,\textbf{*} \\
+method band (0.72) & $-4.1$\,[$-9.7,+1.5$] & $-3.6$\,[$-8.7,+1.5$] \\
+same-subject (0.22) & $-2.5$\,[$-7.5,+2.5$] & $+0.5$\,[$-5.0,+6.0$] \\
+unrelated (0.12) & $-2.5$\,[$-7.0,+2.0$] & $+1.0$\,[$-4.0,+6.0$] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Cross-model robustness.} Re-running the GPQA memory comparison on this
+older/weaker backbone ($n{=}98$) reproduces the null and the cross-model pattern: no
+substrate beats no-memory (\code{none} 40.8\%; markdown $-4.1$, git $-2.0$, vector
+$-8.2$, all CIs cross zero), with vector worst on \emph{both} models and git $\approx$
+none on \emph{both}. The memory null is therefore not an artifact of one model or one
+benchmark---it holds across two backbones (Qwen3.5-9B, Qwen2.5-7B-Instruct), two
+benchmarks (GPQA, MATH-500), two transfer regimes (cross-problem, cross-episode), and up
+to $n{=}500$. The one positive lever, self-consistency, is orthogonal to the memory
+substrate.
+
+\paragraph{Durable execution (engineering, not accuracy).} To show the substrate is
+production-real, not a prototype, each reasoning node also runs as a durable task on a
+hosted \textbf{Hatchet} queue (the executor seam of \S\ref{sec:pipeline} swapped for a
+cloud backend; git remains the shared state). With/without comparison: node counts and
+results are \emph{identical by construction}; the only cost is $\sim$249\,ms/node of
+dispatch latency---durability and crash-resume, not accuracy. We report it to be explicit
+that orchestration choices, like memory substrate, do not move accuracy.
+
+\section{Discussion and Limitations}
+
+\begin{table*}[t]\centering\small
+\caption{\textbf{Honest observations at a glance.} Every experiment, its setup, and its
+verdict---including the trend we retracted and the hypothesis we refuted. The throughline:
+the accuracy levers are test-time sampling and base-model strength; the value of git is
+auditability at accuracy parity.}\label{tab:obs}
+\begin{tabular}{@{}p{0.20\textwidth}p{0.34\textwidth}p{0.40\textwidth}@{}}
+\toprule
+Experiment & What we tested & Honest verdict \\
+\midrule
+1. GPQA headline (9B) & \got{} system vs.\ vanilla / $5\times$ SC &
+$47\%$ vs.\ $33\%$ ($+14$\,pp), but driven by \textbf{MCQ-aware expansion $+$ compute
+budget}, \emph{not} git or memory. \\
+2. Five-substrate study$\to$test (9B, $n{=}40$) & none / markdown / vector / graph / git &
+\textbf{No substrate beats \code{none}}; git is at accuracy parity with the best while
+uniquely auditable. \\
+3. Memory inside the agent (GPQA $n{=}40{\to}98$; ScienceWorld) & cross-problem $+$
+cross-episode transfer & A $+15$\,pp git trend \textbf{did not replicate} ($\to{+}1.0$,
+ranking reshuffled); no cross-episode learning curve. \\
+4. Test-time architectures (9B) & SC / argue / revise / verifier best-of-$N$ &
+\textbf{None beat greedy CoT}; SC and revision can hurt. The selector is the bottleneck. \\
+5. MATH-500 $n{=}500$ $+$ ablations (7B) & 9 arms: substrates, static few-shot, SC,
+content, subject-filter, online & \textbf{Self-consistency $+3.4$\,pp* is the only
+significant lever}; relevance and content \emph{refuted}; no online learning curve. \\
+Cross-model robustness (7B, GPQA $n{=}98$) & re-run the memory null on a 2nd backbone &
+\textbf{Null holds} across models, benchmarks, regimes, and scale. \\
+Recurrence sweep (7B, MATH, $n{=}200$) & vary test$\leftrightarrow$memory similarity &
+\textbf{Regime-dependent}: near-duplicate/copyable retrieval (cosine $\gtrsim0.8$) gives
+$+12$--$13.5$\,pp*; same-subject/disjoint gives nothing ($\tau{\approx}0.8$). \\
+Method-transfer (7B, MATH, $n{=}200$) & same method, \emph{different} numbers (not copyable) &
+\textbf{Null} ($-4.1$\,[$-9.7,+1.5$]): the benefit is \emph{answer-retrieval}, not
+method-transfer. \\
+Method-transfer at scale (32B, $n{=}196$) & pre-registered rerun on a $4.5\times$
+backbone (Qwen2.5-32B) & \textbf{Null replicates} ($-3.6$\,[$-8.7,+1.5$]) while the
+near-duplicate control \emph{more than doubles} ($+22.5$--$+28.5$\,pp*)---scale steepens
+copyability, not method-transfer. \\
+Durable execution (Hatchet) & each node as a durable cloud task, with/without &
+Results \textbf{identical}; cost is $\sim$249\,ms/node dispatch---durability, not accuracy. \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\textbf{Compute trade-off.} \got{} buys accuracy at a large wall-clock cost
+($\sim$470\,s/question on GPQA); the practical case is high-stakes reasoning, not
+latency-sensitive serving. \textbf{Chemistry regression} is wall-clock starvation on
+multi-step synthesis; raising the cap and skipping cross-critique on MCQ are
+straightforward remedies. \textbf{Addressed in this version.} The first draft listed
+three limitations that Experiment~2 directly attacks: (i) \emph{single benchmark}---we
+add MATH-500; (ii) \emph{untested cross-problem memory}---the study$\to$test protocol
+exercises exactly the cross-problem path the \code{memory} branch was built for, with
+fresh-memory \emph{off}; (iii) \emph{no substrate ablation}---the five-way backend
+comparison is that ablation. \textbf{Still open.} A single backbone (Qwen3.5-9B); a
+single seed for timing budgets; the controlled-transfer ``identical knowledge''
+assumption holds only for the simple ingest path (the realistic write-path comparison
+is future work).
+
+\paragraph{Stronger limitations, this version.} The prior draft named
+\emph{base-model strength} as the decisive untested variable. This version pushes that
+axis as far as open weights on one GPU allow: a pre-registered Qwen2.5-32B rerun of the
+method-transfer arm leaves the null intact with a clearly stronger baseline, so
+``the model is too small'' does not explain the copyability threshold within the
+7B$\to$32B range. What remains genuinely open is narrower and sharper:
+\emph{(i)} a frontier-class model on the full memory suite (does $\tau$ drop when the
+model can actually abstract?); \emph{(ii)} \emph{rich episodic} memory---full reasoning
+traces, not one-shot distilled lessons---which every arm here under-tests;
+\emph{(iii)} mergeable \emph{multi-agent} memory, the one structurally git-unique
+operation (\code{git merge} of two agents' \code{memory} branches) we describe but do
+not yet evaluate. Other open items: the smaller backbones behind the ScienceWorld floor
+($\sim$12\%) and its uniform action-mask scaffolding, a single seed for wall-clock
+budgets, and AWQ quantization on the 32B (affects absolute level, not paired
+$\Delta$s). \textbf{OSWorld} (real-desktop GUI benchmark) needs a GUI VM our headless
+host cannot provide; the interactive harness here is the reusable substrate for it.
+
+\section{Conclusion}
+LLM reasoning is the last unversioned software process. \got{} makes every scored
+reasoning node a git commit, with \code{git notes} for scores, \code{git tag} for
+outcomes, branches for memory, and \code{git log} as the retrieval API---buying
+provenance, replay, merge, and reproducibility at near-zero cost. Beyond the substrate,
+this paper is, above all, an exercise in honest evaluation across five experiments, two
+backbones, and up to $n{=}500$. The consistent, falsifiable result: \textbf{no memory
+substrate---git, vector, graph, markdown---reliably moves accuracy} (a $+15$\,pp git
+trend did not survive pre-registered replication, and the null holds across models,
+benchmarks, transfer regimes, and scale), and the controlled ablations \emph{refute}
+relevance and content as the missing ingredient---\emph{except} in the near-duplicate
+regime: a similarity sweep shows memory \emph{does} help sharply ($+12$--$13.5$\,pp*) once
+the retrieved case is a recurrence (cosine $\gtrsim0.8$), which both explains the null
+(benchmarks pose disjoint problems) and bounds memory's value to recurring workloads.
+\textbf{The one lever that moves accuracy on \emph{novel} problems is test-time sampling}
+(self-consistency, $+3.4$\,pp* at $n{=}500$), orthogonal to the memory substrate. \got{}'s own $47\%$ headline is MCQ-aware expansion
+plus compute budget, not git. The honest case for git-as-substrate is therefore
+\textbf{auditability, provenance, diff, merge, and reproducibility at accuracy parity}---
+not a retrieval boost. We treat a rigorously-established negative result, with a refuted
+hypothesis, a retracted artifact, and a pre-registered stronger-model replication
+documented in the open, as a first-class contribution. The questions we hand forward are
+now sharp: whether a \emph{frontier}-class model with \emph{rich episodic} memory lowers
+the copyability threshold $\tau$ (a $4.5\times$ scale-up does not---it steepens the
+step, doubling the near-duplicate payoff while the method band stays null), and whether
+git-mergeable \emph{multi-agent} memory---the substrate's one structurally unique
+operation---delivers where single-agent retrieval cannot. \emph{\code{git init} the
+agent.}
+
+\paragraph{Reproducibility.} Code, per-run CSVs, bootstrap-CI analysis, and a live
+results site are released with the project; every number here is computed from the raw
+CSVs by the analysis script, and a measurement bug we caught (a token-cutoff that briefly
+showed $0\%$) and a result we retracted (``synthesis is harmful,'' an extraction
+artifact) are documented in the research log. Pre-registrations are git commits: the
+stronger-model replication's decision rules were committed \emph{before} the 32B served
+its first token, and the commit history is the audit trail---the paper practices the
+provenance it preaches.
+
+\end{document}

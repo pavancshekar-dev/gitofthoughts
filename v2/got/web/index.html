@@ -1,0 +1,436 @@
+<!doctype html>
+<html lang=en>
+<head>
+<meta charset=utf-8>
+<meta name=viewport content="width=device-width,initial-scale=1">
+<title>GitOfThoughts</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a2e;--panel2:#0e1526;--side:#0a0f1d;--ink:#e7ecf6;--mut:#93a1bd;
+--line:#243049;--accent:#6ea8fe;--good:#34d399;--bad:#f87171;--warn:#fbbf24;--blue:#60a5fa;--purple:#c084fc;
+--svgtext:#e7ecf6;--svgmut:#93a1bd}
+body.light{--bg:#f6f7fb;--panel:#ffffff;--panel2:#eef1f7;--side:#f0f2f8;--ink:#172033;--mut:#5b6b89;
+--line:#d7dded;--accent:#2563eb;--good:#059669;--bad:#dc2626;--blue:#2563eb;--purple:#7c3aed;
+--svgtext:#172033;--svgmut:#5b6b89}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);overflow:hidden}
+.app{display:flex;height:100vh}
+
+/* ---------- sidebar (ChatGPT-style) ---------- */
+.sidebar{width:240px;flex:0 0 240px;background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column}
+body.nosider .sidebar{display:none}
+.sidebar .top{padding:12px;display:flex;gap:8px}
+.newchat{flex:1;background:var(--accent);color:#08122b;border:0;border-radius:10px;padding:10px;font-weight:700;cursor:pointer}
+.newchat:hover{filter:brightness(1.08)}
+.chats{flex:1;overflow-y:auto;padding:6px}
+.chatitem{display:flex;align-items:center;gap:6px;padding:9px 10px;border-radius:9px;cursor:pointer;color:var(--mut);margin-bottom:2px}
+.chatitem:hover{background:var(--panel)}.chatitem.active{background:var(--panel);color:var(--ink)}
+.chatitem .ti{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px}
+.chatitem .del{opacity:0;color:var(--mut);font-size:13px}.chatitem:hover .del{opacity:.7}.chatitem .del:hover{color:var(--bad);opacity:1}
+.sidefoot{border-top:1px solid var(--line);padding:10px 12px;font-size:12px;color:var(--mut);display:flex;flex-direction:column;gap:6px}
+.sidefoot .ml{font-weight:600}.sidefoot .ml.live{color:var(--good)}.sidefoot .ml.off{color:var(--bad)}
+.linkbtn{background:none;border:0;color:var(--mut);cursor:pointer;font-size:12px;text-align:left;padding:0}
+.linkbtn:hover{color:var(--bad)}
+
+/* ---------- chat ---------- */
+.chat{display:flex;flex-direction:column;min-width:320px;width:var(--chatw,1fr);flex:1;background:var(--panel2)}
+.bar{height:48px;flex:0 0 48px;display:flex;align-items:center;gap:10px;padding:0 14px;border-bottom:1px solid var(--line)}
+.bar .brand{font-weight:700;display:flex;align-items:center;gap:8px}
+.bar .dot{width:9px;height:9px;border-radius:50%;background:var(--good);box-shadow:0 0 8px var(--good)}
+.bar .sp{flex:1}
+.iconbtn{background:none;border:1px solid var(--line);color:var(--mut);border-radius:8px;padding:5px 10px;cursor:pointer;font-size:13px}
+.iconbtn:hover{color:var(--ink);border-color:var(--accent)}
+.msgs{flex:1;overflow-y:auto;padding:22px 0}
+.msgwrap{max-width:760px;margin:0 auto;padding:0 20px;display:flex;flex-direction:column;gap:18px}
+.msg{display:flex;gap:12px}
+.msg .av{flex:0 0 28px;width:28px;height:28px;border-radius:7px;display:grid;place-items:center;font-size:14px;margin-top:2px}
+.msg.user .av{background:#1d4ed8}.msg.bot .av{background:var(--panel);border:1px solid var(--line)}
+.msg .bub{flex:1;min-width:0}
+.msg .who{font-weight:700;font-size:12px;color:var(--mut);margin-bottom:3px}
+.msg .body{white-space:pre-wrap;word-wrap:break-word;line-height:1.6}
+.msg.bot .body.clickable{cursor:pointer;border-left:2px solid transparent;padding-left:0}
+.msg.bot.sel .body{border-left:2px solid var(--accent);padding-left:10px;margin-left:-12px}
+.msg .meta{color:var(--mut);font-size:12px;margin-top:7px}
+.spin{display:inline-block;width:13px;height:13px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:s .8s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes s{to{transform:rotate(360deg)}}
+.empty{color:var(--mut);text-align:center;margin-top:80px}
+.composer{border-top:1px solid var(--line);padding:14px 0 18px}
+.cwrap{max-width:760px;margin:0 auto;padding:0 20px}
+.inputwrap{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px}
+.inputwrap:focus-within{border-color:var(--accent)}
+.inputwrap textarea{width:100%;resize:none;background:none;color:var(--ink);border:0;outline:none;padding:13px 50px 13px 15px;font:inherit;min-height:50px;max-height:200px}
+.send{position:absolute;right:8px;bottom:8px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#08122b;border:0;font-size:17px;font-weight:700;cursor:pointer;padding:0}
+.send:disabled{opacity:.4;cursor:default}
+.hint{color:var(--mut);font-size:11px;margin-top:8px;text-align:center}
+.adv{margin-top:8px}.adv summary{color:var(--mut);font-size:12px;cursor:pointer;user-select:none;list-style:none}
+.adv summary::before{content:"⚙ ";}.row{display:flex;gap:8px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.row select,.row input{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 8px;font:inherit}
+.row label{color:var(--mut);font-size:12px}.k{width:52px}
+
+/* ---------- divider + debug ---------- */
+.divider{width:6px;flex:0 0 6px;cursor:col-resize;background:var(--line)}.divider:hover,.divider.drag{background:var(--accent)}
+body.nodebug .divider,body.nodebug .debug{display:none}
+.debug{width:var(--dbgw,42%);flex:0 0 var(--dbgw,42%);display:flex;flex-direction:column;min-width:0;background:var(--panel)}
+.tabs{display:flex;gap:2px;padding:8px 12px 0;border-bottom:1px solid var(--line);background:var(--panel2);align-items:center}
+.tab{padding:8px 14px;color:var(--mut);cursor:pointer;border-radius:9px 9px 0 0;border:1px solid transparent;border-bottom:none;font-weight:600;font-size:13px}
+.tab.active{color:var(--ink);background:var(--panel);border-color:var(--line)}
+.tab .badge{display:inline-block;min-width:18px;text-align:center;background:var(--line);color:var(--ink);border-radius:9px;font-size:11px;padding:0 5px;margin-left:5px}
+.collapseBtn{margin-left:auto;background:none;border:1px solid var(--line);color:var(--mut);border-radius:8px;padding:4px 9px;cursor:pointer;font-size:13px}
+.views{flex:1;position:relative;overflow:hidden}
+.view{position:absolute;inset:0;overflow:auto;padding:14px;display:none}.view.active{display:block}
+#treeWrap{position:relative;min-height:100%}#treeSvg{width:100%;display:block}
+.legend{position:absolute;top:8px;right:12px;font-size:11px;color:var(--mut);background:rgba(14,21,38,.85);border:1px solid var(--line);border-radius:8px;padding:7px 9px;z-index:2}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.task{display:grid;grid-template-columns:88px 1fr 56px 52px;gap:9px;align-items:center;padding:8px 11px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:var(--panel2)}
+.state{font-size:11px;font-weight:700;text-transform:uppercase;padding:3px 7px;border-radius:999px;text-align:center}
+.state.running{background:rgba(96,165,250,.16);color:var(--blue)}.state.done{background:rgba(52,211,153,.16);color:var(--good)}
+.state.failed{background:rgba(248,113,113,.16);color:var(--bad)}.state.queued{background:rgba(147,161,189,.16);color:var(--mut)}
+.task .id{font-weight:700}.task .br{color:var(--mut);font-size:12px}.score{font-variant-numeric:tabular-nums;text-align:right}
+.bar2{height:4px;background:var(--line);border-radius:3px;margin-top:5px;overflow:hidden}.bar2>i{display:block;height:100%;background:var(--good)}
+#logs{font-family:ui-monospace,Menlo,monospace;font-size:12.5px}
+.lg{padding:2px 0;border-bottom:1px solid #1a2236;display:flex;gap:8px}.lg .t{color:#5b6b89}.lg .kd{color:var(--accent);min-width:60px}
+.lg.error .kd{color:var(--bad)}.lg.merge .kd{color:var(--purple)}.lg.phase .kd{color:var(--warn)}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:15px;margin-bottom:13px}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.pill.off{background:rgba(248,113,113,.16);color:var(--bad)}.pill.on{background:rgba(52,211,153,.16);color:var(--good)}.pill.mut{background:rgba(147,161,189,.16);color:var(--mut)}
+.kv{display:grid;grid-template-columns:140px 1fr;gap:6px 12px;margin-top:10px}.kv b{color:var(--mut);font-weight:600}
+code{background:#0a1020;border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:12.5px}
+.reopen{position:fixed;top:10px;right:12px;z-index:20;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:7px 12px;font-weight:600;cursor:pointer;display:none}
+body.nodebug .reopen{display:block}
+.treelist{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+.tlrow{display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid var(--line);border-radius:8px;margin-bottom:6px;cursor:pointer;background:var(--panel2)}
+.tlrow:hover{border-color:var(--accent)}.tlrow .dotc{width:10px;height:10px;border-radius:3px;flex:0 0 10px}
+.tlrow .mut{color:var(--mut);font-size:12px}.tlrow .ar{color:var(--mut);font-size:12px;margin-left:auto;font-variant-numeric:tabular-nums}
+.gitlog{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;line-height:1.55;white-space:pre-wrap;word-break:break-word;
+  background:#0a1020;border:1px solid var(--line);border-radius:9px;padding:12px}
+body.light .gitlog{background:#f3f4f8}
+.node-detail{position:absolute;inset:auto 0 0 0;max-height:55%;overflow:auto;background:var(--panel2);border-top:1px solid var(--line);padding:14px;z-index:3}
+.node-detail pre{white-space:pre-wrap;font-size:12px;background:#0a1020;border:1px solid var(--line);border-radius:8px;padding:10px;max-height:240px;overflow:auto}
+.x{float:right;cursor:pointer;color:var(--mut)}
+/* markdown-rendered answers */
+.md h1,.md h2{font-size:18px;margin:14px 0 6px;font-weight:700}.md h3{font-size:15px;margin:12px 0 5px;font-weight:700;color:var(--ink)}
+.md p{margin:7px 0}.md ul,.md ol{margin:6px 0;padding-left:22px}.md li{margin:3px 0}
+.md code{background:#0a1020;border:1px solid var(--line);border-radius:5px;padding:1px 5px;font-size:12.5px}
+body.light .md code{background:#eef1f7}
+.md pre{background:#0a1020;border:1px solid var(--line);border-radius:9px;padding:11px 13px;overflow:auto;font-size:12.5px;line-height:1.5}
+body.light .md pre{background:#f3f4f8}
+.md pre code{background:none;border:0;padding:0}.md a{color:var(--accent)}
+.md table{border-collapse:collapse;margin:8px 0}.md th,.md td{border:1px solid var(--line);padding:4px 9px}
+.md blockquote{border-left:3px solid var(--line);margin:8px 0;padding:2px 12px;color:var(--mut)}
+.copy{background:none;border:1px solid var(--line);color:var(--mut);border-radius:7px;padding:3px 9px;cursor:pointer;font-size:12px}
+.copy:hover{color:var(--ink);border-color:var(--accent)}
+.metarow{display:flex;align-items:center;gap:10px;margin-top:8px}
+</style>
+<link rel=stylesheet href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/marked@12.0.0/marked.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.0.9/dist/purify.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+</head>
+<body>
+<div class=app>
+  <!-- conversations sidebar -->
+  <div class=sidebar>
+    <div class=top><button class=newchat id=newchat>✚ New chat</button></div>
+    <div class=chats id=chats></div>
+    <div class=sidefoot>
+      <span class="ml" id=model>connecting…</span>
+      <button class=linkbtn id=clearall>🗑 Clear all chats</button>
+    </div>
+  </div>
+
+  <!-- chat -->
+  <div class=chat>
+    <div class=bar>
+      <button class=iconbtn id=toggleSider title="Toggle conversations">☰</button>
+      <span class=brand><span class=dot></span> GitOfThoughts</span>
+      <span class=sp></span>
+      <button class=iconbtn id=themeBtn title="Toggle light/dark">🌙</button>
+      <button class=iconbtn id=showDebug title="Toggle tree / debug">🌳 Tree</button>
+    </div>
+    <div class=msgs id=msgs></div>
+    <div class=composer><div class=cwrap>
+      <div class=inputwrap>
+        <textarea id=q placeholder="Message GitOfThoughts…  (Enter to send · Shift+Enter for newline)"></textarea>
+        <button class=send id=send title="Run">▸</button>
+      </div>
+      <details class=adv>
+        <summary>advanced</summary>
+        <div class=row>
+          <label>K branches</label><input class=k id=k type=number value=4 min=1 max=8>
+          <label>depth</label><input class=k id=depth type=number value=1 min=1 max=3>
+          <label>gold</label><input id=gold style="width:60px" placeholder="opt">
+          <label>strategy</label><select id=strategy></select>
+          <label>engine</label><select id=harness></select>
+        </div>
+      </details>
+      <div class=hint>Enter to send · Shift+Enter = newline · click a reply to view its tree →</div>
+    </div></div>
+  </div>
+
+  <div class=divider id=divider></div>
+
+  <!-- debug / tree -->
+  <div class=debug>
+    <div class=tabs>
+      <div class="tab active" data-v=tree>🌳 Tree</div>
+      <div class="tab" data-v=gitlog>🔧 Git</div>
+      <div class="tab" data-v=tasks>⚙ Tasks <span class=badge id=tBadge>0</span></div>
+      <div class="tab" data-v=logs>📜 Logs <span class=badge id=lBadge>0</span></div>
+      <div class="tab" data-v=hatchet>🪓 Hatchet</div>
+      <button class=collapseBtn id=collapseBtn title="Hide panel">⟩</button>
+    </div>
+    <div class=views>
+      <div class="view active" id=v-tree><div id=treeWrap>
+        <div class=legend>
+          <div><i style="background:#64748b"></i>root</div><div><i style="background:#60a5fa"></i>explore</div>
+          <div><i style="background:#34d399"></i>winner</div><div><i style="background:#f87171"></i>failed</div>
+        </div>
+        <svg id=treeSvg></svg>
+        <div class=empty id=treeEmpty>Run something — the reasoning tree appears here.</div>
+        <div id=treeList class=treelist></div>
+        <div class=node-detail id=nodeDetail style="display:none"></div>
+      </div></div>
+      <div class="view" id=v-gitlog><pre id=gitlogpre class=gitlog>Select or run a chat to see its git graph.</pre></div>
+      <div class="view" id=v-tasks><div class=empty id=tasksEmpty>No tasks yet.</div><div id=tasks></div></div>
+      <div class="view" id=v-logs>
+        <div style="margin-bottom:8px"><button class=copy id=rawToggle>show raw JSON</button></div>
+        <div id=logs></div><pre id=rawlogs class=gitlog style="display:none"></pre></div>
+      <div class="view" id=v-hatchet><div id=hatchet></div></div>
+    </div>
+  </div>
+</div>
+<button class=reopen id=reopen title="Show tree">🌳 Tree ⟨</button>
+
+<script>
+const $=s=>document.querySelector(s), api=p=>fetch(p).then(r=>r.json());
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const LS='got_chats_v2';
+let store={chats:[],active:null}, currentRun=null, es=null, dagTimer=null, tasks={}, logCount=0, running=false;
+
+/* ---------- persistence + conversations ---------- */
+function load(){ try{const s=JSON.parse(localStorage.getItem(LS)); if(s&&s.chats)store=s;}catch(e){} if(!store.chats||!store.chats.length)newChat(true); if(!store.active)store.active=store.chats[0].id; }
+function save(){ try{localStorage.setItem(LS,JSON.stringify(store));}catch(e){} }
+function active(){ return store.chats.find(c=>c.id===store.active)||store.chats[0]; }
+function newChat(silent){ const id='c'+Date.now()+Math.floor(Math.random()*1000);
+  store.chats.unshift({id,title:'New chat',msgs:[]}); store.active=id; if(!silent){save();renderSider();renderMsgs();setRun(null);} }
+function switchChat(id){ if(running)return; store.active=id; save(); renderSider(); renderMsgs(); setRun(lastRun(active())); }
+function delChat(id,e){ e&&e.stopPropagation(); store.chats=store.chats.filter(c=>c.id!==id);
+  if(!store.chats.length){newChat(true);} if(store.active===id)store.active=store.chats[0].id; save(); renderSider(); renderMsgs(); setRun(lastRun(active())); }
+function clearAll(){ if(!confirm('Delete ALL conversations?'))return; localStorage.removeItem(LS); store={chats:[],active:null}; newChat(true); save(); renderSider(); renderMsgs(); setRun(null); }
+function lastRun(c){ if(!c)return null; for(let i=c.msgs.length-1;i>=0;i--)if(c.msgs[i].run)return c.msgs[i].run; return null; }
+
+function renderSider(){
+  $('#chats').innerHTML=store.chats.map(c=>`<div class="chatitem ${c.id===store.active?'active':''}" data-id="${c.id}">
+    <span>💬</span><span class=ti>${esc(c.title||'New chat')}</span><span class=del data-del="${c.id}">✕</span></div>`).join('');
+  $('#chats').querySelectorAll('.chatitem').forEach(el=>{
+    el.onclick=()=>switchChat(el.dataset.id);
+    el.querySelector('.del').onclick=e=>delChat(el.dataset.del,e);
+  });
+}
+function renderMsgs(){
+  const c=active(); const m=$('#msgs');
+  if(!c.msgs.length){ m.innerHTML=`<div class=empty>Ask a question or give a task.<br>I grow a <b>git-native reasoning tree</b> — watch it build on the right →</div>`; return; }
+  m.innerHTML='<div class=msgwrap id=mw></div>';
+  const mw=$('#mw');
+  c.msgs.forEach((msg,i)=>mw.appendChild(msgEl(msg,i)));
+  m.scrollTop=1e9;
+}
+function msgEl(msg){
+  const d=document.createElement('div'); d.className='msg '+(msg.role==='user'?'user':'bot');
+  if(msg.role==='bot'&&msg.run&&msg.run===currentRun)d.classList.add('sel');
+  const who=msg.role==='user'?'You':'GitOfThoughts'; const av=msg.role==='user'?'🧑':'🌳';
+  d.innerHTML=`<div class=av>${av}</div><div class=bub><div class=who>${who}</div>
+    <div class="body ${msg.role==='bot'&&msg.run?'clickable':''}"></div><div class=metarow></div></div>`;
+  const body=d.querySelector('.body'), metarow=d.querySelector('.metarow');
+  if(msg.role==='user'){ body.textContent=msg.text||''; }
+  else if(msg.pending){ body.innerHTML=`<span class=spin></span>${esc(msg.text||'growing reasoning tree…')}`; }
+  else { body.classList.add('md'); renderMd(body,msg.text||''); }
+  if(msg.meta) metarow.innerHTML=`<span class=meta>${esc(msg.meta)}</span>`;
+  if(msg.role==='bot'&&!msg.pending&&msg.text){
+    const cp=document.createElement('button'); cp.className='copy'; cp.textContent='⧉ copy';
+    cp.onclick=ev=>{ev.stopPropagation(); navigator.clipboard&&navigator.clipboard.writeText(msg.text);
+      cp.textContent='✓ copied'; setTimeout(()=>cp.textContent='⧉ copy',1200);};
+    metarow.appendChild(cp);
+  }
+  if(msg.role==='bot'&&msg.run){ body.onclick=()=>setRun(msg.run); }
+  return d;
+}
+function renderMd(el,text){
+  try{ if(window.marked&&window.DOMPurify){ el.innerHTML=DOMPurify.sanitize(marked.parse(String(text||''),{breaks:true,gfm:true})); }
+       else { el.style.whiteSpace='pre-wrap'; el.textContent=text||''; } }
+  catch(e){ el.style.whiteSpace='pre-wrap'; el.textContent=text||''; }
+  if(window.renderMathInElement){ try{ renderMathInElement(el,{delimiters:[
+    {left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},
+    {left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}],throwOnError:false}); }catch(e){} }
+}
+
+/* ---------- meta (engines / model / hatchet) ---------- */
+api('/api/meta').then(m=>{
+  const hs=$('#harness'); (m.harnesses||[]).forEach(h=>{const o=document.createElement('option');o.value=h.name;
+    o.textContent=h.name+(h.available?'':' (n/a)'); if(h.name==='vllm')o.selected=true; hs.appendChild(o);});
+  const ss=$('#strategy'); (m.strategies||[]).forEach(s=>{const o=document.createElement('option');o.value=s;o.textContent=s;ss.appendChild(o);});
+  const v=m.vllm||{}; const ml=$('#model'); ml.textContent=(v.up?'● ':'○ ')+(v.model||'unknown'); ml.className='ml '+(v.up?'live':'off');
+  renderHatchet(m);
+}).catch(()=>{$('#model').textContent='○ server offline';});
+
+function renderHatchet(m){const h=m.hatchet||{};const on=h.connected;
+  $('#hatchet').innerHTML=`<div class=card><span class="pill ${on?'on':'off'}">${on?'CONNECTED':'NOT CONNECTED'}</span>
+    <span class="pill mut" style="margin-left:8px">executor: ${esc(h.active_executor||m.executor||'?')}</span>
+    <div class=kv style="margin-top:12px"><b>SDK</b><div>${h.sdk_installed?'installed':'not installed'}</div>
+    <b>Token</b><div>${h.token_present?'present':'none'}</div><b>Why</b><div>${esc(h.reason||'')}</div></div></div>`;}
+
+/* ---------- run ---------- */
+$('#send').onclick=run;
+const qta=$('#q');
+qta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();run();}});
+qta.addEventListener('input',()=>{qta.style.height='auto';qta.style.height=Math.min(qta.scrollHeight,200)+'px';});
+$('#newchat').onclick=()=>newChat();
+$('#clearall').onclick=clearAll;
+
+function run(){
+  if(running)return; const problem=qta.value.trim(); if(!problem)return;
+  const c=active();
+  if(c.title==='New chat')c.title=problem.slice(0,42);
+  c.msgs.push({role:'user',text:problem});
+  const bot={role:'bot',text:'',pending:true,run:null}; c.msgs.push(bot);
+  qta.value=''; qta.style.height='auto'; save(); renderSider(); renderMsgs();
+  running=true; $('#send').disabled=true;
+  tasks={}; logCount=0; $('#tasks').innerHTML=''; $('#logs').innerHTML=''; $('#rawlogs').textContent=''; $('#tBadge').textContent=0; $('#lBadge').textContent=0;
+  const body={problem,strategy:$('#strategy').value,harness:$('#harness').value,k:+$('#k').value,max_depth:+$('#depth').value};
+  const g=$('#gold').value.trim(); if(g)body.gold=g;
+  const botEl=()=>$('#mw')&&$('#mw').lastElementChild;
+  fetch('/api/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+    .then(r=>r.json()).then(({run_id})=>{ bot.run=run_id; save(); setRun(run_id); openStream(bot); startDagPoll(); })
+    .catch(e=>{bot.pending=false;bot.text='error: '+e;running=false;$('#send').disabled=false;save();renderMsgs();});
+}
+
+function openStream(bot){
+  es&&es.close(); es=new EventSource(`/api/run/${bot.run}/events`);
+  let started=0,done=0;
+  const liveBody=()=>{const mw=$('#mw');return mw&&mw.lastElementChild&&mw.lastElementChild.querySelector('.body');};
+  es.onmessage=e=>{ const ev=JSON.parse(e.data);
+    if(ev.kind==='_eof'){ es.close(); stopDagPoll(); refreshDag(); refreshGit(); finishAnswer(bot,ev.result||{}); return; }
+    logEvent(ev); if(ev.kind==='node')updateTask(ev);
+    const m=ev.message||''; if(/^start /.test(m))started++; if(/^done |^resumed /.test(m))done++;
+    const lb=liveBody(); if(lb){ let st='🌿 growing reasoning tree…';
+      if(ev.kind==='phase')st='🧭 '+m; else if(ev.kind==='merge')st='🔀 merging branches…';
+      else if(done&&started)st=`🔀 ${done}/${started} branches solved — selecting best…`;
+      else if(started)st=`🌿 exploring ${started} branch(es)…`;
+      lb.innerHTML=`<span class=spin></span>${esc(st)}`; }
+  };
+  es.onerror=()=>{};
+}
+function nodeText(d){ if(d&&d.thought&&String(d.thought).trim())return String(d.thought);
+  try{const o=JSON.parse((d&&d.output)||'{}'); if(o.text&&String(o.text).trim())return String(o.text);}catch(e){} return String((d&&d.text)||''); }
+async function finishAnswer(bot,r){
+  const sc=(typeof r.best_score==='number')?r.best_score.toFixed(2):(r.best_score??'');
+  let ans=(r.best_answer!=null&&String(r.best_answer).trim())?String(r.best_answer):'';
+  try{ const dag=await api(`/api/run/${bot.run}/dag`); const ns=dag.nodes||[];
+    const pick=ns.find(n=>/tag: best|tag: solution/.test((n.refs||[]).join(' ')))
+      ||ns.find(n=>(n.refs||[]).join(' ').includes('main'))||ns.filter(n=>(n.subject||'').includes('explore')).pop();
+    if(pick){const d=await api(`/api/run/${bot.run}/node/${pick.sha}`);const t=nodeText(d); if(t&&t.trim().length>ans.length)ans=t.trim();}
+  }catch(e){}
+  bot.pending=false; bot.text=ans||'(no answer produced — open the Tree tab)';
+  bot.meta=`${r.n_nodes||0} nodes · best score ${sc} · ${r.strategy||''} · ${r.harness||''}`;
+  running=false; $('#send').disabled=false; save(); renderMsgs();
+}
+
+/* ---------- tasks + logs ---------- */
+function updateTask(ev){ const msg=ev.message||''; let id=ev.node_id,state,score,m;
+  if(m=msg.match(/^start (\S+)/)){id=id||m[1];state='running';}
+  else if(m=msg.match(/^done (\S+).*score=([\d.]+)/)){id=id||m[1];state='done';score=+m[2];}
+  else if(m=msg.match(/^resumed (\S+).*score=([\d.]+)/)){id=id||m[1];state='done';score=+m[2];}
+  else if(m=msg.match(/failed (\S+)/)){id=id||m[1];state='failed';} else return;
+  if(!id)return; const t=tasks[id]||(tasks[id]={id,branch:ev.branch||('explore/'+id),state:'queued',score:null,t0:Date.now()});
+  if(state)t.state=state; if(score!=null)t.score=score; if(state==='done'||state==='failed')t.dt=((Date.now()-t.t0)/1000).toFixed(1);
+  renderTasks(); }
+function renderTasks(){ const arr=Object.values(tasks); $('#tBadge').textContent=arr.length; $('#tasksEmpty').style.display=arr.length?'none':'block';
+  $('#tasks').innerHTML=arr.map(t=>`<div class=task><div class="state ${t.state}">${t.state}</div>
+    <div><span class=id>${esc(t.id)}</span> <span class=br>${esc(t.branch)}</span>${t.score!=null?`<div class=bar2><i style="width:${Math.round(t.score*100)}%"></i></div>`:''}</div>
+    <div class=score>${t.score!=null?t.score.toFixed(2):'·'}</div><div class=score style="color:var(--mut)">${t.dt?t.dt+'s':''}</div></div>`).join(''); }
+function logEvent(ev){ logCount++; $('#lBadge').textContent=logCount; const d=document.createElement('div'); d.className='lg '+(ev.kind||'');
+  const ts=ev.ts?new Date(ev.ts*1000).toLocaleTimeString():'';
+  d.innerHTML=`<span class=t>${ts}</span><span class=kd>${esc(ev.kind||'')}</span><span>${esc(ev.message||'')}</span>`;
+  $('#logs').appendChild(d); $('#logs').scrollTop=1e9;
+  const raw=$('#rawlogs'); if(raw){ raw.textContent+=JSON.stringify(ev)+'\n'; } }
+
+/* ---------- tree ---------- */
+function setRun(runId){ currentRun=runId; renderMsgs(); refreshDag(); refreshGit(); }
+function startDagPoll(){ stopDagPoll(); dagTimer=setInterval(refreshDag,1200); refreshDag(); }
+function stopDagPoll(){ dagTimer&&clearInterval(dagTimer); dagTimer=null; }
+function refreshDag(){ if(!currentRun){drawTree({nodes:[]});return;} api(`/api/run/${currentRun}/dag`).then(drawTree).catch(()=>{}); }
+function nodeColor(n){const r=(n.refs||[]).join(' ');
+  if(r.includes('tag: root'))return '#64748b'; if(r.includes('memory'))return '#c084fc';
+  if(r.includes('tag: best')||r.includes('tag: solution')||r.includes('main'))return '#34d399';
+  if(r.includes('failed'))return '#f87171'; return '#60a5fa';}
+function nodeLabel(n){let m=(n.subject||'').match(/\[NODE:([^\]]+)\]/); if(m)return m[1];
+  if((n.subject||'').startsWith('root')||(n.subject||'').includes('root:'))return 'root';
+  if((n.subject||'').includes('solution'))return '✓ solution'; return n.short;}
+function drawTree(dag){
+  const svg=$('#treeSvg'),wrap=$('#treeWrap'),emptyEl=$('#treeEmpty');
+  const nodes=(dag&&dag.nodes)||[];
+  const listEl=$('#treeList');
+  if(!nodes.length){svg.innerHTML='';svg.style.height='0';emptyEl.style.display='block';if(listEl)listEl.innerHTML='';return;}
+  emptyEl.style.display='none';
+  // always-visible node list (works even if the SVG doesn't render)
+  if(listEl){ listEl.innerHTML=nodes.map(n=>{const c=nodeColor(n);const m=(n.note||'').match(/score=([\d.]+)/);
+    return `<div class=tlrow onclick="showNode('${n.sha}')"><span class=dotc style="background:${c}"></span>`
+      +`<b>${esc(nodeLabel(n))}</b> <span class=mut>${n.short}</span>`
+      +`<span class=ar>${m?'score '+m[1]:''}</span></div>`;}).join(''); }
+  let W=wrap.clientWidth||svg.clientWidth||640; if(W<60)W=640;  // sane fallback, never loop
+  const byId={}; nodes.forEach(n=>byId[n.sha]=n);
+  const lvl={}; [...nodes].reverse().forEach(n=>{const ps=(n.parents||[]).filter(p=>byId[p]); lvl[n.sha]=ps.length?Math.max(...ps.map(p=>lvl[p]??0))+1:0;});
+  const byLvl={}; nodes.forEach(n=>{(byLvl[lvl[n.sha]]=byLvl[lvl[n.sha]]||[]).push(n);});
+  const levels=Object.keys(byLvl).map(Number).sort((a,b)=>a-b);
+  const rowH=92,boxW=Math.min(150,W/3),boxH=46,pos={};
+  const H=Math.max(levels.length*rowH+50,(wrap.clientHeight||500)-10);
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`); svg.setAttribute('preserveAspectRatio','xMidYMin meet'); svg.style.height=H+'px';
+  levels.forEach(L=>{const row=byLvl[L]; row.forEach((n,i)=>{pos[n.sha]={x:(W/(row.length+1))*(i+1),y:42+L*rowH};});});
+  let edges='',boxes='';
+  nodes.forEach(n=>(n.parents||[]).forEach(p=>{if(!pos[p]||!pos[n.sha])return;const a=pos[p],b=pos[n.sha];
+    edges+=`<path d="M${a.x} ${a.y+boxH/2} C ${a.x} ${(a.y+b.y)/2}, ${b.x} ${(a.y+b.y)/2}, ${b.x} ${b.y-boxH/2}" stroke="#2c3a57" fill=none stroke-width=2/>`;}));
+  const cs=getComputedStyle(document.body), TX=cs.getPropertyValue('--svgtext').trim()||'#e7ecf6', MU=cs.getPropertyValue('--svgmut').trim()||'#93a1bd';
+  nodes.forEach(n=>{const p=pos[n.sha];if(!p)return;const c=nodeColor(n);
+    boxes+=`<g style="cursor:pointer" onclick="showNode('${n.sha}')">
+      <rect x="${p.x-boxW/2}" y="${p.y-boxH/2}" width="${boxW}" height="${boxH}" rx=10 fill="${c}33" stroke="${c}" stroke-width=2.5/>
+      <text x="${p.x}" y="${p.y-2}" text-anchor=middle fill="${TX}" font-size=13 font-weight=700>${esc(nodeLabel(n))}</text>
+      <text x="${p.x}" y="${p.y+14}" text-anchor=middle fill="${MU}" font-size=10>${n.short}</text></g>`;});
+  svg.innerHTML=edges+boxes;
+}
+function showNode(sha){ if(!currentRun)return;
+  api(`/api/run/${currentRun}/node/${sha}`).then(d=>{const det=$('#nodeDetail');det.style.display='block';
+    det.innerHTML=`<span class=x onclick="document.getElementById('nodeDetail').style.display='none'">✕ close</span>
+      <b>${sha.slice(0,8)}</b><div style="margin:6px 0"><b>output</b><pre>${esc(nodeText(d)||'(none)').slice(0,4000)}</pre></div>
+      ${d.scores?`<div><b>scores</b> <code>${esc(JSON.stringify(d.scores))}</code></div>`:''}`;}).catch(()=>{});}
+
+/* ---------- tabs / panels / resize ---------- */
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));
+  t.classList.add('active'); $('#v-'+t.dataset.v).classList.add('active');
+  if(t.dataset.v==='tree')refreshDag(); if(t.dataset.v==='gitlog')refreshGit();});
+function refreshGit(){ const pre=$('#gitlogpre'); if(!pre)return;
+  if(!currentRun){pre.textContent='Select or run a chat to see its git graph.';return;}
+  api(`/api/run/${currentRun}/gitlog`).then(d=>{pre.textContent=d.gitlog||'(empty)';}).catch(()=>{pre.textContent='(error fetching git log)';}); }
+$('#rawToggle').onclick=()=>{const r=$('#rawlogs'),on=r.style.display==='none';r.style.display=on?'block':'none';$('#rawToggle').textContent=on?'hide raw JSON':'show raw JSON';};
+$('#toggleSider').onclick=()=>document.body.classList.toggle('nosider');
+$('#collapseBtn').onclick=()=>document.body.classList.add('nodebug');
+$('#showDebug').onclick=()=>{document.body.classList.toggle('nodebug'); if(!document.body.classList.contains('nodebug'))refreshDag();};
+$('#reopen').onclick=()=>{document.body.classList.remove('nodebug');refreshDag();};
+(function(){const dv=$('#divider');let drag=false;
+  dv.addEventListener('mousedown',e=>{drag=true;dv.classList.add('drag');document.body.style.userSelect='none';e.preventDefault();});
+  window.addEventListener('mousemove',e=>{if(!drag)return;const pct=Math.min(75,Math.max(20,(window.innerWidth-e.clientX)/window.innerWidth*100));
+    document.documentElement.style.setProperty('--dbgw',pct+'%');});
+  window.addEventListener('mouseup',()=>{if(drag){drag=false;dv.classList.remove('drag');document.body.style.userSelect='';refreshDag();}});})();
+window.addEventListener('resize',()=>refreshDag());
+
+/* ---------- theme ---------- */
+function applyTheme(t){ document.body.classList.toggle('light',t==='light'); $('#themeBtn').textContent=t==='light'?'☀️':'🌙'; try{localStorage.setItem('got_theme',t);}catch(e){} refreshDag&&refreshDag(); }
+$('#themeBtn').onclick=()=>applyTheme(document.body.classList.contains('light')?'dark':'light');
+applyTheme((()=>{try{return localStorage.getItem('got_theme')||'dark';}catch(e){return 'dark';}})());
+
+/* ---------- boot ---------- */
+load(); renderSider(); renderMsgs(); setRun(lastRun(active()));
+</script>
+</body>
+</html>

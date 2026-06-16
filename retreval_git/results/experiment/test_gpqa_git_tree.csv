@@ -1,0 +1,6 @@
+problem_id,domain,expected,predicted,passed,wall_seconds,steps
+rec0wZvZgiz320KRs,Physics,C,C,True,325.09,3
+rec1zl5LvaatzGhFt,Physics,A,A,True,307.08,3
+rec2UlKqC6RFHdcro,Physics,A,A,True,485.87,3
+rec4UqStf9WUVif1f,Physics,C,,False,600.0,0
+rec7qmSnbud4FHSqL,Physics,B,A,False,572.53,3

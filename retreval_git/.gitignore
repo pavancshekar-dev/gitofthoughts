@@ -1,0 +1,28 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+.venv/
+env/
+ENV/
+
+.env
+
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Large model files
+*.bin
+*.safetensors
+*.pt
+*.pth
+
+# Per-session git tree repos — managed by GitMemory, reviewed via git -C
+results/git_trees/
+
+# Run logs and results (generated at runtime)
+logs/*.log
+results/*.json
+results/*.csv

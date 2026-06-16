@@ -1,0 +1,21 @@
+{
+  "backends": [
+    "none",
+    "markdown",
+    "git",
+    "vector",
+    "graph"
+  ],
+  "benchmarks": [
+    "gpqa"
+  ],
+  "agents": [
+    "vanilla"
+  ],
+  "K": 2,
+  "M": 1,
+  "iterations": 1,
+  "timeout": 240,
+  "s_tree": null,
+  "started": "2026-06-05T07:55:15.089022"
+}

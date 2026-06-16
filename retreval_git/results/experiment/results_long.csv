@@ -1,0 +1,646 @@
+benchmark,backend,agent,problem_id,domain,expected,predicted,passed,wall_seconds,steps
+gpqa,none,vanilla,rec0wZvZgiz320KRs,Physics,C,C,True,57.94,1
+gpqa,none,vanilla,rec1zl5LvaatzGhFt,Physics,A,C,False,58.03,1
+gpqa,none,vanilla,rec2UlKqC6RFHdcro,Physics,A,A,True,39.88,1
+gpqa,none,vanilla,rec4UqStf9WUVif1f,Physics,C,C,True,42.88,1
+gpqa,none,vanilla,rec7qmSnbud4FHSqL,Physics,B,C,False,36.44,1
+gpqa,none,vanilla,recDytVnNYZe2HuUU,Physics,C,C,True,36.04,1
+gpqa,none,vanilla,recGFKDUd8qgz81Zl,Physics,B,C,False,36.14,1
+gpqa,none,vanilla,recIIUynGGpsGEYuo,Physics,C,C,True,16.29,1
+gpqa,none,vanilla,recIj8lR4tuDgrHou,Physics,C,A,False,35.81,1
+gpqa,none,vanilla,recKm6LNWykGapmCr,Physics,B,B,True,25.65,1
+gpqa,none,vanilla,recLrRirj7iXoB0rU,Physics,B,A,False,35.81,1
+gpqa,none,vanilla,recNAiPUKOulQbKVP,Physics,D,D,True,15.98,1
+gpqa,none,vanilla,recOYsaYs6RmtlTDy,Physics,D,C,False,35.76,1
+gpqa,none,vanilla,recPSTGXK3P39yNYT,Physics,B,B,True,28.84,1
+gpqa,none,vanilla,recQ8oxSY2aCwFRS8,Physics,A,C,False,35.62,1
+gpqa,none,vanilla,recS48OsU6kVadBPW,Physics,B,B,True,33.79,1
+gpqa,none,vanilla,recV1nqYQvpII94oC,Physics,B,B,True,28.21,1
+gpqa,none,vanilla,recXvQ6gWAmyakrpD,Physics,B,C,False,36.23,1
+gpqa,none,vanilla,recdya6FuYraBU5Rh,Physics,C,C,True,29.07,1
+gpqa,none,vanilla,recgI6tUQ7RLJRWGx,Physics,A,A,True,31.66,1
+gpqa,none,vanilla,recgXxEgllSGEpELP,Physics,C,C,True,35.88,1
+gpqa,none,vanilla,reciuppdQde4FGX1z,Physics,C,C,True,36.52,1
+gpqa,none,vanilla,recmI7EiLv72PxmYK,Physics,B,C,False,36.1,1
+gpqa,none,vanilla,recmwwQJnx7ll7bqL,Physics,A,A,True,24.63,1
+gpqa,none,vanilla,recpki12iG9RUGrz9,Physics,D,C,False,36.24,1
+gpqa,none,vanilla,recqGD3fxPCI59vPQ,Physics,B,C,False,35.57,1
+gpqa,none,vanilla,rect4iLrSfUwkNTno,Physics,A,C,False,35.38,1
+gpqa,none,vanilla,recvlnu8BuLmXZhSX,Physics,B,C,False,35.34,1
+gpqa,none,vanilla,reczUoM8JsxU6pYxr,Physics,D,A,False,35.31,1
+gpqa,none,vanilla,reczzzihL7btBH7RO,Physics,B,A,False,35.43,1
+gpqa,none,vanilla,rec32C1ZEapBnCC0E,Physics,B,C,False,35.35,1
+gpqa,none,vanilla,rec9W28HgpEUeUN8k,Physics,A,C,False,35.37,1
+gpqa,none,vanilla,recE2ihVfqEK4R9d0,Physics,C,C,True,34.45,1
+gpqa,none,vanilla,recJpyGtGIsxulevT,Physics,B,B,True,27.82,1
+gpqa,none,vanilla,recMicVBcqy1xM1jq,Physics,A,D,False,27.71,1
+gpqa,none,vanilla,recRZjaElf8ft7xTq,Physics,C,C,True,36.4,1
+gpqa,none,vanilla,recRhwQwHijW0gCLo,Physics,C,C,True,35.67,1
+gpqa,none,vanilla,recVE8cUNHpHZIAvL,Physics,A,A,True,30.33,1
+gpqa,none,vanilla,recatj4YXzbOaq3Ar,Physics,D,D,True,26.61,1
+gpqa,none,vanilla,recfTlTMjZBuOducT,Physics,C,D,False,35.55,1
+gpqa,markdown,vanilla,rec0wZvZgiz320KRs,Physics,C,C,True,35.65,1
+gpqa,markdown,vanilla,rec1zl5LvaatzGhFt,Physics,A,C,False,36.57,1
+gpqa,markdown,vanilla,rec2UlKqC6RFHdcro,Physics,A,A,True,25.95,1
+gpqa,markdown,vanilla,rec4UqStf9WUVif1f,Physics,C,C,True,35.41,1
+gpqa,markdown,vanilla,rec7qmSnbud4FHSqL,Physics,B,C,False,36.33,1
+gpqa,markdown,vanilla,recDytVnNYZe2HuUU,Physics,C,C,True,36.59,1
+gpqa,markdown,vanilla,recGFKDUd8qgz81Zl,Physics,B,C,False,36.5,1
+gpqa,markdown,vanilla,recIIUynGGpsGEYuo,Physics,C,C,True,18.69,1
+gpqa,markdown,vanilla,recIj8lR4tuDgrHou,Physics,C,A,False,35.73,1
+gpqa,markdown,vanilla,recKm6LNWykGapmCr,Physics,B,B,True,24.08,1
+gpqa,markdown,vanilla,recLrRirj7iXoB0rU,Physics,B,A,False,35.21,1
+gpqa,markdown,vanilla,recNAiPUKOulQbKVP,Physics,D,D,True,16.22,1
+gpqa,markdown,vanilla,recOYsaYs6RmtlTDy,Physics,D,C,False,36.08,1
+gpqa,markdown,vanilla,recPSTGXK3P39yNYT,Physics,B,B,True,30.38,1
+gpqa,markdown,vanilla,recQ8oxSY2aCwFRS8,Physics,A,C,False,34.94,1
+gpqa,markdown,vanilla,recS48OsU6kVadBPW,Physics,B,B,True,27.38,1
+gpqa,markdown,vanilla,recV1nqYQvpII94oC,Physics,B,B,True,26.59,1
+gpqa,markdown,vanilla,recXvQ6gWAmyakrpD,Physics,B,C,False,35.35,1
+gpqa,markdown,vanilla,recdya6FuYraBU5Rh,Physics,C,C,True,34.92,1
+gpqa,markdown,vanilla,recgI6tUQ7RLJRWGx,Physics,A,A,True,29.09,1
+gpqa,markdown,vanilla,recgXxEgllSGEpELP,Physics,C,C,True,35.27,1
+gpqa,markdown,vanilla,reciuppdQde4FGX1z,Physics,C,C,True,35.37,1
+gpqa,markdown,vanilla,recmI7EiLv72PxmYK,Physics,B,C,False,35.34,1
+gpqa,markdown,vanilla,recmwwQJnx7ll7bqL,Physics,A,A,True,28.86,1
+gpqa,markdown,vanilla,recpki12iG9RUGrz9,Physics,D,D,True,34.01,1
+gpqa,markdown,vanilla,recqGD3fxPCI59vPQ,Physics,B,C,False,35.33,1
+gpqa,markdown,vanilla,rect4iLrSfUwkNTno,Physics,A,C,False,35.28,1
+gpqa,markdown,vanilla,recvlnu8BuLmXZhSX,Physics,B,C,False,35.3,1
+gpqa,markdown,vanilla,reczUoM8JsxU6pYxr,Physics,D,C,False,35.39,1
+gpqa,markdown,vanilla,reczzzihL7btBH7RO,Physics,B,B,True,23.77,1
+gpqa,markdown,vanilla,rec32C1ZEapBnCC0E,Physics,B,C,False,35.77,1
+gpqa,markdown,vanilla,rec9W28HgpEUeUN8k,Physics,A,A,True,36.12,1
+gpqa,markdown,vanilla,recE2ihVfqEK4R9d0,Physics,C,C,True,35.64,1
+gpqa,markdown,vanilla,recJpyGtGIsxulevT,Physics,B,C,False,35.88,1
+gpqa,markdown,vanilla,recMicVBcqy1xM1jq,Physics,A,D,False,26.08,1
+gpqa,markdown,vanilla,recRZjaElf8ft7xTq,Physics,C,B,False,24.67,1
+gpqa,markdown,vanilla,recRhwQwHijW0gCLo,Physics,C,C,True,36.52,1
+gpqa,markdown,vanilla,recVE8cUNHpHZIAvL,Physics,A,C,False,36.97,1
+gpqa,markdown,vanilla,recatj4YXzbOaq3Ar,Physics,D,D,True,24.4,1
+gpqa,markdown,vanilla,recfTlTMjZBuOducT,Physics,C,D,False,36.51,1
+gpqa,git,vanilla,rec0wZvZgiz320KRs,Physics,C,C,True,36.38,1
+gpqa,git,vanilla,rec1zl5LvaatzGhFt,Physics,A,C,False,36.38,1
+gpqa,git,vanilla,rec2UlKqC6RFHdcro,Physics,A,A,True,24.67,1
+gpqa,git,vanilla,rec4UqStf9WUVif1f,Physics,C,C,True,34.63,1
+gpqa,git,vanilla,rec7qmSnbud4FHSqL,Physics,B,C,False,39.99,1
+gpqa,git,vanilla,recDytVnNYZe2HuUU,Physics,C,D,False,41.18,1
+gpqa,git,vanilla,recGFKDUd8qgz81Zl,Physics,B,B,True,39.11,1
+gpqa,git,vanilla,recIIUynGGpsGEYuo,Physics,C,C,True,18.24,1
+gpqa,git,vanilla,recIj8lR4tuDgrHou,Physics,C,A,False,40.09,1
+gpqa,git,vanilla,recKm6LNWykGapmCr,Physics,B,B,True,33.19,1
+gpqa,git,vanilla,recLrRirj7iXoB0rU,Physics,B,A,False,39.87,1
+gpqa,git,vanilla,recNAiPUKOulQbKVP,Physics,D,D,True,16.63,1
+gpqa,git,vanilla,recOYsaYs6RmtlTDy,Physics,D,C,False,37.69,1
+gpqa,git,vanilla,recPSTGXK3P39yNYT,Physics,B,C,False,35.84,1
+gpqa,git,vanilla,recQ8oxSY2aCwFRS8,Physics,A,C,False,35.31,1
+gpqa,git,vanilla,recS48OsU6kVadBPW,Physics,B,B,True,27.11,1
+gpqa,git,vanilla,recV1nqYQvpII94oC,Physics,B,B,True,33.76,1
+gpqa,git,vanilla,recXvQ6gWAmyakrpD,Physics,B,D,False,36.91,1
+gpqa,git,vanilla,recdya6FuYraBU5Rh,Physics,C,C,True,33.74,1
+gpqa,git,vanilla,recgI6tUQ7RLJRWGx,Physics,A,A,True,35.11,1
+gpqa,git,vanilla,recgXxEgllSGEpELP,Physics,C,C,True,37.25,1
+gpqa,git,vanilla,reciuppdQde4FGX1z,Physics,C,C,True,36.55,1
+gpqa,git,vanilla,recmI7EiLv72PxmYK,Physics,B,C,False,36.42,1
+gpqa,git,vanilla,recmwwQJnx7ll7bqL,Physics,A,A,True,26.81,1
+gpqa,git,vanilla,recpki12iG9RUGrz9,Physics,D,D,True,34.86,1
+gpqa,git,vanilla,recqGD3fxPCI59vPQ,Physics,B,C,False,37.35,1
+gpqa,git,vanilla,rect4iLrSfUwkNTno,Physics,A,C,False,37.35,1
+gpqa,git,vanilla,recvlnu8BuLmXZhSX,Physics,B,C,False,35.55,1
+gpqa,git,vanilla,reczUoM8JsxU6pYxr,Physics,D,C,False,35.38,1
+gpqa,git,vanilla,reczzzihL7btBH7RO,Physics,B,B,True,25.15,1
+gpqa,git,vanilla,rec32C1ZEapBnCC0E,Physics,B,C,False,35.09,1
+gpqa,git,vanilla,rec9W28HgpEUeUN8k,Physics,A,C,False,35.46,1
+gpqa,git,vanilla,recE2ihVfqEK4R9d0,Physics,C,C,True,35.27,1
+gpqa,git,vanilla,recJpyGtGIsxulevT,Physics,B,B,True,33.41,1
+gpqa,git,vanilla,recMicVBcqy1xM1jq,Physics,A,D,False,25.52,1
+gpqa,git,vanilla,recRZjaElf8ft7xTq,Physics,C,B,False,18.91,1
+gpqa,git,vanilla,recRhwQwHijW0gCLo,Physics,C,C,True,36.4,1
+gpqa,git,vanilla,recVE8cUNHpHZIAvL,Physics,A,B,False,36.62,1
+gpqa,git,vanilla,recatj4YXzbOaq3Ar,Physics,D,D,True,34.04,1
+gpqa,git,vanilla,recfTlTMjZBuOducT,Physics,C,D,False,37.21,1
+gpqa,vector,vanilla,rec0wZvZgiz320KRs,Physics,C,C,True,35.57,1
+gpqa,vector,vanilla,rec1zl5LvaatzGhFt,Physics,A,C,False,35.54,1
+gpqa,vector,vanilla,rec2UlKqC6RFHdcro,Physics,A,A,True,30.48,1
+gpqa,vector,vanilla,rec4UqStf9WUVif1f,Physics,C,C,True,35.58,1
+gpqa,vector,vanilla,rec7qmSnbud4FHSqL,Physics,B,A,False,35.43,1
+gpqa,vector,vanilla,recDytVnNYZe2HuUU,Physics,C,C,True,35.42,1
+gpqa,vector,vanilla,recGFKDUd8qgz81Zl,Physics,B,C,False,35.48,1
+gpqa,vector,vanilla,recIIUynGGpsGEYuo,Physics,C,C,True,14.93,1
+gpqa,vector,vanilla,recIj8lR4tuDgrHou,Physics,C,A,False,35.49,1
+gpqa,vector,vanilla,recKm6LNWykGapmCr,Physics,B,B,True,26.3,1
+gpqa,vector,vanilla,recLrRirj7iXoB0rU,Physics,B,B,True,35.19,1
+gpqa,vector,vanilla,recNAiPUKOulQbKVP,Physics,D,D,True,17.68,1
+gpqa,vector,vanilla,recOYsaYs6RmtlTDy,Physics,D,C,False,35.58,1
+gpqa,vector,vanilla,recPSTGXK3P39yNYT,Physics,B,B,True,24.33,1
+gpqa,vector,vanilla,recQ8oxSY2aCwFRS8,Physics,A,C,False,35.67,1
+gpqa,vector,vanilla,recS48OsU6kVadBPW,Physics,B,B,True,31.95,1
+gpqa,vector,vanilla,recV1nqYQvpII94oC,Physics,B,B,True,34.29,1
+gpqa,vector,vanilla,recXvQ6gWAmyakrpD,Physics,B,C,False,35.64,1
+gpqa,vector,vanilla,recdya6FuYraBU5Rh,Physics,C,C,True,35.52,1
+gpqa,vector,vanilla,recgI6tUQ7RLJRWGx,Physics,A,C,False,35.5,1
+gpqa,vector,vanilla,recgXxEgllSGEpELP,Physics,C,C,True,35.56,1
+gpqa,vector,vanilla,reciuppdQde4FGX1z,Physics,C,C,True,35.42,1
+gpqa,vector,vanilla,recmI7EiLv72PxmYK,Physics,B,C,False,35.55,1
+gpqa,vector,vanilla,recmwwQJnx7ll7bqL,Physics,A,A,True,30.3,1
+gpqa,vector,vanilla,recpki12iG9RUGrz9,Physics,D,D,True,30.39,1
+gpqa,vector,vanilla,recqGD3fxPCI59vPQ,Physics,B,B,True,25.17,1
+gpqa,vector,vanilla,rect4iLrSfUwkNTno,Physics,A,C,False,35.59,1
+gpqa,vector,vanilla,recvlnu8BuLmXZhSX,Physics,B,B,True,35.44,1
+gpqa,vector,vanilla,reczUoM8JsxU6pYxr,Physics,D,C,False,35.5,1
+gpqa,vector,vanilla,reczzzihL7btBH7RO,Physics,B,C,False,35.53,1
+gpqa,vector,vanilla,rec32C1ZEapBnCC0E,Physics,B,B,True,32.31,1
+gpqa,vector,vanilla,rec9W28HgpEUeUN8k,Physics,A,C,False,35.5,1
+gpqa,vector,vanilla,recE2ihVfqEK4R9d0,Physics,C,C,True,32.09,1
+gpqa,vector,vanilla,recJpyGtGIsxulevT,Physics,B,B,True,34.55,1
+gpqa,vector,vanilla,recMicVBcqy1xM1jq,Physics,A,D,False,32.0,1
+gpqa,vector,vanilla,recRZjaElf8ft7xTq,Physics,C,C,True,36.11,1
+gpqa,vector,vanilla,recRhwQwHijW0gCLo,Physics,C,C,True,39.34,1
+gpqa,vector,vanilla,recVE8cUNHpHZIAvL,Physics,A,A,True,30.41,1
+gpqa,vector,vanilla,recatj4YXzbOaq3Ar,Physics,D,D,True,22.48,1
+gpqa,vector,vanilla,recfTlTMjZBuOducT,Physics,C,B,False,35.36,1
+gpqa,graph,vanilla,rec0wZvZgiz320KRs,Physics,C,C,True,34.41,1
+gpqa,graph,vanilla,rec1zl5LvaatzGhFt,Physics,A,C,False,35.2,1
+gpqa,graph,vanilla,rec2UlKqC6RFHdcro,Physics,A,A,True,25.7,1
+gpqa,graph,vanilla,rec4UqStf9WUVif1f,Physics,C,B,False,35.58,1
+gpqa,graph,vanilla,rec7qmSnbud4FHSqL,Physics,B,C,False,34.94,1
+gpqa,graph,vanilla,recDytVnNYZe2HuUU,Physics,C,C,True,34.92,1
+gpqa,graph,vanilla,recGFKDUd8qgz81Zl,Physics,B,B,True,34.14,1
+gpqa,graph,vanilla,recIIUynGGpsGEYuo,Physics,C,C,True,18.99,1
+gpqa,graph,vanilla,recIj8lR4tuDgrHou,Physics,C,A,False,34.96,1
+gpqa,graph,vanilla,recKm6LNWykGapmCr,Physics,B,B,True,32.02,1
+gpqa,graph,vanilla,recLrRirj7iXoB0rU,Physics,B,B,True,34.48,1
+gpqa,graph,vanilla,recNAiPUKOulQbKVP,Physics,D,D,True,18.22,1
+gpqa,graph,vanilla,recOYsaYs6RmtlTDy,Physics,D,C,False,35.13,1
+gpqa,graph,vanilla,recPSTGXK3P39yNYT,Physics,B,B,True,32.09,1
+gpqa,graph,vanilla,recQ8oxSY2aCwFRS8,Physics,A,C,False,35.12,1
+gpqa,graph,vanilla,recS48OsU6kVadBPW,Physics,B,B,True,28.4,1
+gpqa,graph,vanilla,recV1nqYQvpII94oC,Physics,B,B,True,28.57,1
+gpqa,graph,vanilla,recXvQ6gWAmyakrpD,Physics,B,C,False,34.94,1
+gpqa,graph,vanilla,recdya6FuYraBU5Rh,Physics,C,C,True,28.64,1
+gpqa,graph,vanilla,recgI6tUQ7RLJRWGx,Physics,A,A,True,28.95,1
+gpqa,graph,vanilla,recgXxEgllSGEpELP,Physics,C,C,True,35.71,1
+gpqa,graph,vanilla,reciuppdQde4FGX1z,Physics,C,C,True,35.37,1
+gpqa,graph,vanilla,recmI7EiLv72PxmYK,Physics,B,C,False,35.52,1
+gpqa,graph,vanilla,recmwwQJnx7ll7bqL,Physics,A,A,True,33.96,1
+gpqa,graph,vanilla,recpki12iG9RUGrz9,Physics,D,C,False,35.38,1
+gpqa,graph,vanilla,recqGD3fxPCI59vPQ,Physics,B,C,False,35.38,1
+gpqa,graph,vanilla,rect4iLrSfUwkNTno,Physics,A,C,False,35.43,1
+gpqa,graph,vanilla,recvlnu8BuLmXZhSX,Physics,B,C,False,35.53,1
+gpqa,graph,vanilla,reczUoM8JsxU6pYxr,Physics,D,C,False,35.44,1
+gpqa,graph,vanilla,reczzzihL7btBH7RO,Physics,B,D,False,23.75,1
+gpqa,graph,vanilla,rec32C1ZEapBnCC0E,Physics,B,C,False,35.56,1
+gpqa,graph,vanilla,rec9W28HgpEUeUN8k,Physics,A,C,False,35.21,1
+gpqa,graph,vanilla,recE2ihVfqEK4R9d0,Physics,C,C,True,27.87,1
+gpqa,graph,vanilla,recJpyGtGIsxulevT,Physics,B,B,True,34.83,1
+gpqa,graph,vanilla,recMicVBcqy1xM1jq,Physics,A,D,False,23.22,1
+gpqa,graph,vanilla,recRZjaElf8ft7xTq,Physics,C,B,False,22.37,1
+gpqa,graph,vanilla,recRhwQwHijW0gCLo,Physics,C,C,True,35.01,1
+gpqa,graph,vanilla,recVE8cUNHpHZIAvL,Physics,A,C,False,35.03,1
+gpqa,graph,vanilla,recatj4YXzbOaq3Ar,Physics,D,D,True,21.49,1
+gpqa,graph,vanilla,recfTlTMjZBuOducT,Physics,C,D,False,35.05,1
+math500,none,vanilla,math500_7,Precalculus,90^\circ,90,False,27.96,1
+math500,none,vanilla,math500_15,Precalculus,6 - 5i,6 - 5i,True,28.57,1
+math500,none,vanilla,math500_28,Precalculus,-2 + 7i,-2 + 7i,True,11.19,1
+math500,none,vanilla,math500_53,Precalculus,-\frac{\pi}{6},-\frac{\pi}{6},True,15.54,1
+math500,none,vanilla,math500_64,Precalculus,\frac{35}{64},d = \frac{35}{64},False,35.27,1
+math500,none,vanilla,math500_74,Precalculus,\cot x,\cot x,True,18.12,1
+math500,none,vanilla,math500_99,Precalculus,\begin{pmatrix} -1/3 \\ 2/3 \\ 5/3 \end{pmatrix},"Let $\mathbf{a} = \begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix}$ and let $\mathbf{v} = \begin{pmatrix} x \\ y \\ z \end{pmatrix}$.
+
+We are given two conditions:
+1. $\mathbf{a} \cdot \mathbf{v} = 2$
+2. $\m",False,35.15,1
+math500,none,vanilla,math500_143,Precalculus,3 \sqrt{5},3\sqrt{5},True,20.78,1
+math500,none,vanilla,math500_151,Precalculus,144,144,True,17.37,1
+math500,none,vanilla,math500_164,Precalculus,-\sqrt{3},"To simplify the expression $\tan 100^\circ + 4 \sin 100^\circ$, we will proceed step by step using trigonometric identities and properties of specific angles.
+
+### Step 1: Convert to Sine and Cosine
+F",False,35.77,1
+math500,none,vanilla,math500_11,Intermediate Algebra,\frac{3}{56},"To find the value of $p(8)$, we can utilize the properties of polynomials and the method of finite differences or an auxiliary polynomial construction.
+
+### Step 1: Define an auxiliary polynomial
+Let ",False,35.64,1
+math500,none,vanilla,math500_19,Intermediate Algebra,3,3,True,21.53,1
+math500,none,vanilla,math500_25,Intermediate Algebra,"1,-2","To solve the problem, we first determine the explicit form of the function $f(x)$ using the given functional equation and initial condition.
+
+**Step 1: Determine $f(0)$**
+Let $x = 0$ and $y = 0$ in th",False,35.51,1
+math500,none,vanilla,math500_43,Intermediate Algebra,70 \sqrt{2},"To find the minimum value of the expression
+\[ S = \sqrt{x^2 + 400} + \sqrt{y^2 + 900} + \sqrt{x^2 + y^2 - 80x - 100y + 4100} \]
+subject to $0 \le x \le 40$ and $0 \le y \le 50$, we can interpret the ",False,35.91,1
+math500,none,vanilla,math500_57,Intermediate Algebra,16,16,True,10.69,1
+math500,none,vanilla,math500_61,Intermediate Algebra,-256,-256,True,24.64,1
+math500,none,vanilla,math500_69,Intermediate Algebra,-1,-1,True,10.69,1
+math500,none,vanilla,math500_78,Intermediate Algebra,"(-2,1)","(-2, 1)",True,35.17,1
+math500,none,vanilla,math500_83,Intermediate Algebra,2,2,True,27.32,1
+math500,none,vanilla,math500_101,Intermediate Algebra,850,"To find the value of the sum, let's analyze the given equation and the properties of its roots.
+
+The given equation is:
+\[x^{10} + (13x - 1)^{10} = 0\]
+
+### Step 1: Analyze the roots and their magnitu",False,34.86,1
+math500,none,vanilla,math500_103,Intermediate Algebra,"(3,4]","To find the values of $\lambda$ for which there exists an $x \in [0,1]$ such that $f(x) \neq x$ but $f(f(x)) = x$, we analyze the conditions step by step.
+
+The function is given by $f(x) = \lambda x(1",False,35.25,1
+math500,none,vanilla,math500_106,Intermediate Algebra,\frac43,\frac{4}{3},False,10.71,1
+math500,none,vanilla,math500_110,Intermediate Algebra,504,"Let the sequence be denoted by $a_1, a_2, a_3, \dots$.
+The problem states two conditions for every positive integer $k$:
+1. The subsequence $a_{2k-1}, a_{2k}, a_{2k+1}$ is geometric.
+2. The subsequenc",False,36.17,1
+math500,none,vanilla,math500_118,Intermediate Algebra,81,"To find the number of ordered pairs $(a,b)$ of integers such that $|a + bi| \le 5$, we start by interpreting the given condition.
+
+The modulus of a complex number $z = a + bi$ is given by $|z| = \sqrt",False,35.81,1
+math500,none,vanilla,math500_126,Intermediate Algebra,1+274i,"To find $z_{2002}$, let's analyze the behavior of the sequence defined by $z_n = F(z_{n-1})$ where $F(z) = \frac{z+i}{z-i}$.
+
+### Step 1: Calculate the first few terms of the sequence
+Let's compute $z",False,36.03,1
+math500,none,vanilla,math500_136,Intermediate Algebra,64,"To find the sum of all possible values of $n$, we analyze the given conditions using the properties of sequences and inequalities.
+
+### Step 1: Analyze the given sums
+We are given a sequence of positi",False,35.89,1
+math500,none,vanilla,math500_145,Intermediate Algebra,-2,"Let $\phi = \frac{1 + \sqrt{5}}{2}$. The given equation is:
+\[ z + \frac{1}{z} = \phi \]
+
+**Step 1: Relate $z$ to the golden ratio properties.**
+We know that $\phi$ satisfies the quadratic equation $x",False,36.04,1
+math500,none,vanilla,math500_150,Intermediate Algebra,1,"To find the value of $f(2015, 2)$, let's analyze the recursive definition of the function $f(i, j)$ for small values of $i$ and $j$.
+
+The function is defined as:
+1.  **Base case ($i=0$):** $f(0, j) = ",False,35.81,1
+math500,none,vanilla,math500_175,Intermediate Algebra,3,3,True,28.62,1
+math500,none,vanilla,math500_193,Intermediate Algebra,4,4,True,24.41,1
+math500,none,vanilla,math500_195,Intermediate Algebra,24,24,True,10.88,1
+math500,none,vanilla,math500_4,Algebra,\text{Evelyn},Evelyn,True,20.89,1
+math500,none,vanilla,math500_20,Algebra,6+9i,6+9i,True,7.25,1
+math500,none,vanilla,math500_23,Algebra,x=5,5,False,26.05,1
+math500,none,vanilla,math500_33,Algebra,\frac{243}{625},\frac{243}{625},True,27.57,1
+math500,none,vanilla,math500_42,Algebra,4,4,True,7.43,1
+math500,none,vanilla,math500_48,Algebra,\frac{3}{2},\frac{3}{2},True,6.46,1
+math500,none,vanilla,math500_56,Algebra,11,11,True,5.58,1
+math500,none,vanilla,math500_66,Algebra,x^3+3x-6,x^3 + 3x - 6,True,16.16,1
+math500,none,vanilla,math500_77,Algebra,4,4,True,7.6,1
+math500,markdown,vanilla,math500_7,Precalculus,90^\circ,90,False,24.47,1
+math500,markdown,vanilla,math500_15,Precalculus,6 - 5i,6 - 5i,True,28.79,1
+math500,markdown,vanilla,math500_28,Precalculus,-2 + 7i,-2 + 7i,True,14.93,1
+math500,markdown,vanilla,math500_53,Precalculus,-\frac{\pi}{6},-\frac{\pi}{6},True,15.76,1
+math500,markdown,vanilla,math500_64,Precalculus,\frac{35}{64},"To find the value of $d$, we can use the method of comparing coefficients by evaluating the given equation at specific values of $x$ or by using the properties of Fourier series expansion.
+
+The given ",False,35.55,1
+math500,markdown,vanilla,math500_74,Precalculus,\cot x,\cot x,True,16.84,1
+math500,markdown,vanilla,math500_99,Precalculus,\begin{pmatrix} -1/3 \\ 2/3 \\ 5/3 \end{pmatrix},"Let $\mathbf{a} = \begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix}$ and let $\mathbf{v} = \begin{pmatrix} x \\ y \\ z \end{pmatrix}$.
+
+We are given two conditions:
+1. $\mathbf{a} \cdot \mathbf{v} = 2$
+2. $\m",False,35.2,1
+math500,markdown,vanilla,math500_143,Precalculus,3 \sqrt{5},3\sqrt{5},True,20.54,1
+math500,markdown,vanilla,math500_151,Precalculus,144,144,True,18.87,1
+math500,markdown,vanilla,math500_164,Precalculus,-\sqrt{3},-\sqrt{3},True,35.21,1
+math500,markdown,vanilla,math500_11,Intermediate Algebra,\frac{3}{56},q(x)$ is a polynomial of degree 7,False,35.18,1
+math500,markdown,vanilla,math500_19,Intermediate Algebra,3,3,True,27.77,1
+math500,markdown,vanilla,math500_25,Intermediate Algebra,"1,-2","-2, 1",False,34.48,1
+math500,markdown,vanilla,math500_43,Intermediate Algebra,70 \sqrt{2},"To find the minimum value of the expression
+\[ S = \sqrt{x^2 + 400} + \sqrt{y^2 + 900} + \sqrt{x^2 + y^2 - 80x - 100y + 4100} \]
+for $0 \le x \le 40$ and $0 \le y \le 50$, we interpret the terms geome",False,35.17,1
+math500,markdown,vanilla,math500_57,Intermediate Algebra,16,16,True,14.99,1
+math500,markdown,vanilla,math500_61,Intermediate Algebra,-256,-256,True,20.87,1
+math500,markdown,vanilla,math500_69,Intermediate Algebra,-1,-1,True,28.47,1
+math500,markdown,vanilla,math500_78,Intermediate Algebra,"(-2,1)",we must have:,False,35.68,1
+math500,markdown,vanilla,math500_83,Intermediate Algebra,2,2,True,21.36,1
+math500,markdown,vanilla,math500_101,Intermediate Algebra,850,"set of roots $\{x_0, \dots, x_9\}$ is closed under conjugation",False,35.66,1
+math500,markdown,vanilla,math500_103,Intermediate Algebra,"(3,4]","To find the values of $\lambda$ for which there exists an $x \in [0,1]$ such that $f(x) \neq x$ but $f(f(x)) = x$, we proceed as follows:
+
+### 1. Analyze the condition $f(f(x)) = x$
+The equation $f(f(",False,35.0,1
+math500,markdown,vanilla,math500_106,Intermediate Algebra,\frac43,\frac{4}{3},False,11.15,1
+math500,markdown,vanilla,math500_110,Intermediate Algebra,504,"Let the sequence be denoted by $a_1, a_2, a_3, \dots$.
+The problem states two conditions for every positive integer $k$:
+1. The subsequence $a_{2k-1}, a_{2k}, a_{2k+1}$ is geometric.
+2. The subsequenc",False,35.19,1
+math500,markdown,vanilla,math500_118,Intermediate Algebra,81,"To find the number of ordered pairs $(a,b)$ of integers such that $|a + bi| \le 5$, we start by interpreting the given condition in terms of the real and imaginary parts.
+
+The modulus of a complex num",False,35.25,1
+math500,markdown,vanilla,math500_126,Intermediate Algebra,1+274i,"To find $z_{2002}$, let's analyze the behavior of the sequence defined by $z_n = F(z_{n-1})$ where $F(z) = \frac{z+i}{z-i}$.
+
+### Step 1: Calculate the first few terms of the sequence
+Let's compute $z",False,35.07,1
+math500,markdown,vanilla,math500_136,Intermediate Algebra,64,"To find the sum of all possible values of $n$, we analyze the given conditions using the properties of power sums and inequalities.
+
+Let $S_k = \sum_{i=1}^n a_i^k$. We are given:
+1. $S_1 = 96$
+2. $S_2",False,34.84,1
+math500,markdown,vanilla,math500_145,Intermediate Algebra,-2,"Let $\phi = \frac{1 + \sqrt{5}}{2}$. The given equation is:
+\[z + \frac{1}{z} = \phi.\]
+Multiplying by $z$, we get the quadratic equation:
+\[z^2 - \phi z + 1 = 0.\]
+The roots of this equation are:
+\[z",False,34.86,1
+math500,markdown,vanilla,math500_150,Intermediate Algebra,1,"To find the value of $f(2015, 2)$, let's analyze the recursive definition of the function $f(i, j)$.
+
+The function is defined as:
+1.  **Base case ($i=0$):** $f(0, j) = \text{mod}_5(j+1)$.
+    Since $j",False,34.94,1
+math500,markdown,vanilla,math500_175,Intermediate Algebra,3,3,True,27.85,1
+math500,markdown,vanilla,math500_193,Intermediate Algebra,4,"To find the number of different possible rational roots for the polynomial $P(x) = 2x^4 + a_3 x^3 + a_2 x^2 + a_1 x + 1$, where $a_3, a_2, a_1$ are integers, we use the **Rational Root Theorem**.
+
+###",False,35.22,1
+math500,markdown,vanilla,math500_195,Intermediate Algebra,24,24,True,14.61,1
+math500,markdown,vanilla,math500_4,Algebra,\text{Evelyn},Evelyn,True,20.16,1
+math500,markdown,vanilla,math500_20,Algebra,6+9i,6+9i,True,6.44,1
+math500,markdown,vanilla,math500_23,Algebra,x=5,5,False,24.8,1
+math500,markdown,vanilla,math500_33,Algebra,\frac{243}{625},\frac{243}{625},True,27.74,1
+math500,markdown,vanilla,math500_42,Algebra,4,4,True,8.56,1
+math500,markdown,vanilla,math500_48,Algebra,\frac{3}{2},\frac{3}{2},True,6.15,1
+math500,markdown,vanilla,math500_56,Algebra,11,11,True,5.47,1
+math500,markdown,vanilla,math500_66,Algebra,x^3+3x-6,x^3 + 3x - 6,True,16.05,1
+math500,markdown,vanilla,math500_77,Algebra,4,4,True,7.57,1
+math500,git,vanilla,math500_7,Precalculus,90^\circ,90,False,27.16,1
+math500,git,vanilla,math500_15,Precalculus,6 - 5i,"To find the complex number $w$, we interpret the geometric transformation described in the problem.
+
+**1. Understand the Transformation**
+The problem states that $w$ is obtained by rotating $z$ around",False,35.26,1
+math500,git,vanilla,math500_28,Precalculus,-2 + 7i,-2 + 7i,True,7.77,1
+math500,git,vanilla,math500_53,Precalculus,-\frac{\pi}{6},-\frac{\pi}{6},True,19.29,1
+math500,git,vanilla,math500_64,Precalculus,\frac{35}{64},"To find the constant $d$, we can use the method of comparing coefficients by substituting specific values for $x$ or using the properties of trigonometric expansions.
+
+The given equation is:
+$$(\sin x",False,35.11,1
+math500,git,vanilla,math500_74,Precalculus,\cot x,\cot x,True,14.42,1
+math500,git,vanilla,math500_99,Precalculus,\begin{pmatrix} -1/3 \\ 2/3 \\ 5/3 \end{pmatrix},"### Reasoning
+
+We are given the vector $\mathbf{a} = \begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix}$ and need to find a vector $\mathbf{v}$ satisfying two conditions:
+1.  $\mathbf{a} \cdot \mathbf{v} = 2$
+",False,35.31,1
+math500,git,vanilla,math500_143,Precalculus,3 \sqrt{5},3\sqrt{5},True,20.36,1
+math500,git,vanilla,math500_151,Precalculus,144,144,True,27.06,1
+math500,git,vanilla,math500_164,Precalculus,-\sqrt{3},"To simplify the expression $\tan 100^\circ + 4 \sin 100^\circ$, we will proceed step-by-step, converting terms to sine and cosine and utilizing trigonometric identities.
+
+### Step 1: Convert to Sine a",False,34.84,1
+math500,git,vanilla,math500_11,Intermediate Algebra,\frac{3}{56},Q(x) = p(x) - \frac{x}{x^2-1}$ is not a polynomial in the strict sense because of the rational part,False,34.91,1
+math500,git,vanilla,math500_19,Intermediate Algebra,3,3,True,24.67,1
+math500,git,vanilla,math500_25,Intermediate Algebra,"1,-2","To find all integers $n$ such that $f(n) = n$, we first need to determine the explicit form of the function $f(x)$.
+
+**Step 1: Determine the form of $f(x)$**
+The given functional equation is:
+\[f(x) +",False,35.47,1
+math500,git,vanilla,math500_43,Intermediate Algebra,70 \sqrt{2},"To find the minimum value of the expression
+\[ S = \sqrt{x^2 + 400} + \sqrt{y^2 + 900} + \sqrt{x^2 + y^2 - 80x - 100y + 4100} \]
+for $0 \le x \le 40$ and $0 \le y \le 50$, we interpret each term geome",False,35.28,1
+math500,git,vanilla,math500_57,Intermediate Algebra,16,16,True,10.69,1
+math500,git,vanilla,math500_61,Intermediate Algebra,-256,-256,True,29.27,1
+math500,git,vanilla,math500_69,Intermediate Algebra,-1,-1,True,15.06,1
+math500,git,vanilla,math500_78,Intermediate Algebra,"(-2,1)","### Reasoning
+
+1.  **Analyze the given equation:**
+    We are given the function $f(x) = x^3 + 3x^2 + 1$ and the condition:
+    \[ f(x) - f(a) = (x - a)^2 (x - b) \]
+    where $a \neq 0$.
+
+2.  **Expan",False,35.26,1
+math500,git,vanilla,math500_83,Intermediate Algebra,2,2,True,21.41,1
+math500,git,vanilla,math500_101,Intermediate Algebra,850,"### Reasoning
+
+1.  **Analyze the Equation Structure**:
+    The given equation is $x^{10} + (13x-1)^{10} = 0$.
+    Let $y = 13x - 1$. The equation becomes $x^{10} + y^{10} = 0$.
+    This implies $x^{10",False,35.31,1
+math500,git,vanilla,math500_103,Intermediate Algebra,"(3,4]","To find the values of $\lambda \in [0, 4]$ for which there exists an $x \in [0, 1]$ such that $f(x) \neq x$ but $f(f(x)) = x$, we proceed with the following steps:
+
+### 1. Analyze the condition $f(f(x",False,35.3,1
+math500,git,vanilla,math500_106,Intermediate Algebra,\frac43,\frac{4}{3},False,9.44,1
+math500,git,vanilla,math500_110,Intermediate Algebra,504,"To find the value of $a_1$, let's analyze the properties of the sequence $a_n$ based on the given conditions.
+
+**1. Analyze the Geometric and Arithmetic Conditions**
+
+Let the sequence be $a_1, a_2, a_",False,35.17,1
+math500,git,vanilla,math500_118,Intermediate Algebra,81,"To find the number of ordered pairs $(a,b)$ of integers such that $|a + bi| \le 5$, we proceed with the following steps:
+
+1.  **Understand the condition**:
+    The modulus of a complex number $z = a +",False,35.16,1
+math500,git,vanilla,math500_126,Intermediate Algebra,1+274i,"### Reasoning
+
+1.  **Analyze the function $F(z)$**:
+    The function is given by $F(z) = \frac{z+i}{z-i}$.
+    Let's compute the first few iterations of the sequence $z_n = F(z_{n-1})$ starting with a",False,35.22,1
+math500,git,vanilla,math500_136,Intermediate Algebra,64,"To find the sum of all possible values of $n$, we analyze the given conditions using inequalities derived from the properties of real numbers.
+
+The given conditions are:
+1. $\sum_{i=1}^n a_i = 96$
+2. ",False,35.27,1
+math500,git,vanilla,math500_145,Intermediate Algebra,-2,"### Reasoning
+
+Let the given equation be:
+\[ z + \frac{1}{z} = \phi \]
+where $\phi = \frac{1 + \sqrt{5}}{2}$ is the Golden Ratio.
+
+**Step 1: Analyze the properties of $\phi$.**
+The number $\phi$ satis",False,35.6,1
+math500,git,vanilla,math500_150,Intermediate Algebra,1,"To find the value of $f(2015, 2)$, let's analyze the recursive definition of the function $f(i, j)$.
+
+The function is defined as:
+1.  **Base Case ($i=0$):** $f(0, j) = \text{mod}_5(j+1)$ for $j \in \{",False,35.59,1
+math500,git,vanilla,math500_175,Intermediate Algebra,3,3,True,31.98,1
+math500,git,vanilla,math500_193,Intermediate Algebra,4,4,True,22.0,1
+math500,git,vanilla,math500_195,Intermediate Algebra,24,24,True,18.6,1
+math500,git,vanilla,math500_4,Algebra,\text{Evelyn},Evelyn,True,23.2,1
+math500,git,vanilla,math500_20,Algebra,6+9i,6+9i,True,6.71,1
+math500,git,vanilla,math500_23,Algebra,x=5,5,False,22.99,1
+math500,git,vanilla,math500_33,Algebra,\frac{243}{625},\frac{243}{625},True,31.48,1
+math500,git,vanilla,math500_42,Algebra,4,4,True,9.6,1
+math500,git,vanilla,math500_48,Algebra,\frac{3}{2},\frac{3}{2},True,7.16,1
+math500,git,vanilla,math500_56,Algebra,11,11,True,6.6,1
+math500,git,vanilla,math500_66,Algebra,x^3+3x-6,x^3 + 3x - 6,True,16.82,1
+math500,git,vanilla,math500_77,Algebra,4,4,True,7.63,1
+math500,vector,vanilla,math500_7,Precalculus,90^\circ,90,False,30.55,1
+math500,vector,vanilla,math500_15,Precalculus,6 - 5i,6 - 5i,True,27.5,1
+math500,vector,vanilla,math500_28,Precalculus,-2 + 7i,-2 + 7i,True,13.3,1
+math500,vector,vanilla,math500_53,Precalculus,-\frac{\pi}{6},-\frac{\pi}{6},True,9.7,1
+math500,vector,vanilla,math500_64,Precalculus,\frac{35}{64},"To find the value of $d$, we can use the method of comparing coefficients by substituting specific values for $x$ or using the properties of complex exponentials (Euler's formula).
+
+### Method: Using ",False,35.05,1
+math500,vector,vanilla,math500_74,Precalculus,\cot x,\cot x,True,17.45,1
+math500,vector,vanilla,math500_99,Precalculus,\begin{pmatrix} -1/3 \\ 2/3 \\ 5/3 \end{pmatrix},"To find the vector $\mathbf{v}$, let us denote $\mathbf{v} = \begin{pmatrix} x \\ y \\ z \end{pmatrix}$. We are given two conditions:
+1. $\mathbf{a} \cdot \mathbf{v} = 2$
+2. $\mathbf{a} \times \mathbf",False,35.25,1
+math500,vector,vanilla,math500_143,Precalculus,3 \sqrt{5},3\sqrt{5},True,19.42,1
+math500,vector,vanilla,math500_151,Precalculus,144,144,True,17.92,1
+math500,vector,vanilla,math500_164,Precalculus,-\sqrt{3},likely $-\sqrt{3},False,35.22,1
+math500,vector,vanilla,math500_11,Intermediate Algebra,\frac{3}{56},"To find the value of $p(8)$, we analyze the given conditions and the properties of polynomials.
+
+### Step 1: Analyze the Given Conditions
+We are given a polynomial $p(x)$ of degree 5.
+The condition is",False,35.29,1
+math500,vector,vanilla,math500_19,Intermediate Algebra,3,3,True,27.34,1
+math500,vector,vanilla,math500_25,Intermediate Algebra,"1,-2","-2, 1",False,33.84,1
+math500,vector,vanilla,math500_43,Intermediate Algebra,70 \sqrt{2},"To find the minimum value of the expression
+\[ S = \sqrt{x^2 + 400} + \sqrt{y^2 + 900} + \sqrt{x^2 + y^2 - 80x - 100y + 4100} \]
+subject to $0 \le x \le 40$ and $0 \le y \le 50$, we interpret the term",False,35.21,1
+math500,vector,vanilla,math500_57,Intermediate Algebra,16,16,True,13.83,1
+math500,vector,vanilla,math500_61,Intermediate Algebra,-256,-256,True,26.93,1
+math500,vector,vanilla,math500_69,Intermediate Algebra,-1,-1,True,30.36,1
+math500,vector,vanilla,math500_78,Intermediate Algebra,"(-2,1)","**Step 1: Expand the given equation**
+We are given the equation:
+\[f(x) - f(a) = (x - a)^2 (x - b)\]
+Substitute $f(x) = x^3 + 3x^2 + 1$:
+\[(x^3 + 3x^2 + 1) - (a^3 + 3a^2 + 1) = (x - a)^2 (x - b)\]
+Sim",False,35.0,1
+math500,vector,vanilla,math500_83,Intermediate Algebra,2,2,True,19.44,1
+math500,vector,vanilla,math500_101,Intermediate Algebra,850,"### Reasoning
+
+1.  **Analyze the Equation Structure**:
+    The given equation is $x^{10} + (13x-1)^{10} = 0$.
+    Let $y = 13x - 1$. The equation becomes $x^{10} + y^{10} = 0$, which implies $x^{10} =",False,34.97,1
+math500,vector,vanilla,math500_103,Intermediate Algebra,"(3,4]","To find the values of $\lambda$ for which there exists an $x \in [0,1]$ such that $f(x) \neq x$ but $f(f(x)) = x$, we proceed with the following steps:
+
+### 1. Analyze the Fixed Points of $f(x)$
+The c",False,34.95,1
+math500,vector,vanilla,math500_106,Intermediate Algebra,\frac43,\frac{4}{3},False,12.7,1
+math500,vector,vanilla,math500_110,Intermediate Algebra,504,"To find the value of $a_1$, let's analyze the properties of the sequence based on the given conditions.
+
+**1. Analyze the Geometric and Arithmetic Conditions**
+
+Let the sequence be $a_1, a_2, a_3, \do",False,34.81,1
+math500,vector,vanilla,math500_118,Intermediate Algebra,81,"To find the number of ordered pairs $(a,b)$ of integers such that $|a + bi| \le 5$, we start by interpreting the condition geometrically and algebraically.
+
+The modulus of a complex number $z = a + bi",False,34.87,1
+math500,vector,vanilla,math500_126,Intermediate Algebra,1+274i,"### Reasoning
+
+1.  **Analyze the function $F(z)$**:
+    The function is given by $F(z) = \frac{z+i}{z-i}$.
+    Let's compute the first few iterations of $z_n = F(z_{n-1})$ to find a pattern.
+
+2.  **Co",False,35.11,1
+math500,vector,vanilla,math500_136,Intermediate Algebra,64,"To find the sum of all possible values of $n$, we analyze the given conditions using inequalities derived from the properties of real numbers.
+
+The given conditions are:
+1. $\sum_{i=1}^n a_i = 96$
+2. ",False,35.21,1
+math500,vector,vanilla,math500_145,Intermediate Algebra,-2,"### Reasoning
+
+1.  **Analyze the given equation**:
+    Let $\phi = \frac{1 + \sqrt{5}}{2}$. The problem states:
+    \[z + \frac{1}{z} = \phi\]
+    We know that $\phi$ is the golden ratio, which satisf",False,35.22,1
+math500,vector,vanilla,math500_150,Intermediate Algebra,1,"To find the value of $f(2015, 2)$, let's analyze the recursive definition of the function $f(i, j)$.
+
+The function is defined as:
+1.  **Base Case ($i=0$):** $f(0, j) = \text{mod}_5(j+1)$.
+    Since $j",False,35.54,1
+math500,vector,vanilla,math500_175,Intermediate Algebra,3,"To find the smallest possible value of $|m - n|$ given the constraint $3m + 4n = 100$ where $m$ and $n$ are integers, we can proceed with the following steps:
+
+### Step 1: Express one variable in term",False,35.41,1
+math500,vector,vanilla,math500_193,Intermediate Algebra,4,4,True,25.89,1
+math500,vector,vanilla,math500_195,Intermediate Algebra,24,24,True,12.86,1
+math500,vector,vanilla,math500_4,Algebra,\text{Evelyn},Evelyn,True,19.66,1
+math500,vector,vanilla,math500_20,Algebra,6+9i,6+9i,True,7.53,1
+math500,vector,vanilla,math500_23,Algebra,x=5,5,False,25.86,1
+math500,vector,vanilla,math500_33,Algebra,\frac{243}{625},\frac{243}{625},True,33.18,1
+math500,vector,vanilla,math500_42,Algebra,4,4,True,8.49,1
+math500,vector,vanilla,math500_48,Algebra,\frac{3}{2},\frac{3}{2},True,8.75,1
+math500,vector,vanilla,math500_56,Algebra,11,11,True,16.41,1
+math500,vector,vanilla,math500_66,Algebra,x^3+3x-6,x^3 + 3x - 6,True,17.24,1
+math500,vector,vanilla,math500_77,Algebra,4,4,True,9.96,1
+math500,graph,vanilla,math500_7,Precalculus,90^\circ,90,False,28.03,1
+math500,graph,vanilla,math500_15,Precalculus,6 - 5i,"To find the complex number $w$, we interpret the geometric transformation described in the problem.
+
+**1. Understand the Transformation**
+The problem states that $w$ is the result of rotating $z$ arou",False,35.52,1
+math500,graph,vanilla,math500_28,Precalculus,-2 + 7i,-2 + 7i,True,13.21,1
+math500,graph,vanilla,math500_53,Precalculus,-\frac{\pi}{6},-\frac{\pi}{6},True,13.19,1
+math500,graph,vanilla,math500_64,Precalculus,\frac{35}{64},"To find the value of $d$, we can use the method of comparing coefficients by evaluating the given equation at specific values of $x$ or by expanding the terms using trigonometric identities.
+
+The give",False,35.91,1
+math500,graph,vanilla,math500_74,Precalculus,\cot x,\cot x,True,18.67,1
+math500,graph,vanilla,math500_99,Precalculus,\begin{pmatrix} -1/3 \\ 2/3 \\ 5/3 \end{pmatrix},"To find the vector $\mathbf{v}$, let $\mathbf{v} = \begin{pmatrix} x \\ y \\ z \end{pmatrix}$. We are given two conditions:
+1. $\mathbf{a} \cdot \mathbf{v} = 2$
+2. $\mathbf{a} \times \mathbf{v} = \beg",False,35.91,1
+math500,graph,vanilla,math500_143,Precalculus,3 \sqrt{5},3\sqrt{5},True,19.89,1
+math500,graph,vanilla,math500_151,Precalculus,144,144,True,22.61,1
+math500,graph,vanilla,math500_164,Precalculus,-\sqrt{3},"To simplify the expression $\tan 100^\circ + 4 \sin 100^\circ$, we can treat this as finding the value of a specific trigonometric equation or recognizing a pattern related to the ""product of three ta",False,34.87,1
+math500,graph,vanilla,math500_11,Intermediate Algebra,\frac{3}{56},"f(x)$ is a polynomial of degree 7 (assuming the leading coefficient of $p(x)$ is non-zero, which is true for a degree 5 polynomial)",False,34.83,1
+math500,graph,vanilla,math500_19,Intermediate Algebra,3,3,True,23.75,1
+math500,graph,vanilla,math500_25,Intermediate Algebra,"1,-2","To find all integers $n$ such that $f(n) = n$, we first need to determine the explicit form of the function $f(x)$.
+
+**Step 1: Determine the form of $f(x)$**
+The given functional equation is:
+\[f(x) +",False,34.87,1
+math500,graph,vanilla,math500_43,Intermediate Algebra,70 \sqrt{2},"### Step 1: Simplify the Expression
+
+Let the given expression be $E$. We analyze the three terms:
+1.  $\sqrt{x^2 + 400} = \sqrt{x^2 + 20^2}$
+2.  $\sqrt{y^2 + 900} = \sqrt{y^2 + 30^2}$
+3.  The third te",False,34.99,1
+math500,graph,vanilla,math500_57,Intermediate Algebra,16,16,True,13.01,1
+math500,graph,vanilla,math500_61,Intermediate Algebra,-256,-256,True,22.89,1
+math500,graph,vanilla,math500_69,Intermediate Algebra,-1,-1,True,23.16,1
+math500,graph,vanilla,math500_78,Intermediate Algebra,"(-2,1)",g(a) = 0$ and $g'(a) = 0,False,35.82,1
+math500,graph,vanilla,math500_83,Intermediate Algebra,2,2,True,22.24,1
+math500,graph,vanilla,math500_101,Intermediate Algebra,850,"### Reasoning
+
+1.  **Analyze the Equation and Roots**:
+    The given equation is $x^{10} + (13x-1)^{10} = 0$.
+    Let the roots be $r_1, \overline{r}_1, r_2, \overline{r}_2, \dots, r_5, \overline{r}_5",False,36.08,1
+math500,graph,vanilla,math500_103,Intermediate Algebra,"(3,4]","To find the values of $\lambda$ for which there exists an $x \in [0,1]$ such that $f(x) \neq x$ but $f(f(x)) = x$, we analyze the fixed points and period-2 points of the function $f(x) = \lambda x(1-x",False,35.49,1
+math500,graph,vanilla,math500_106,Intermediate Algebra,\frac43,\frac{4}{3},False,11.42,1
+math500,graph,vanilla,math500_110,Intermediate Algebra,504,"To find the value of $a_1$, let's analyze the properties of the sequence based on the given conditions.
+
+**1. Analyze the Geometric Condition**
+The problem states that for every positive integer $k$, ",False,35.29,1
+math500,graph,vanilla,math500_118,Intermediate Algebra,81,"To find the number of ordered pairs $(a,b)$ of integers such that $|a + bi| \le 5$, we proceed with the following steps:
+
+1.  **Understand the Condition**:
+    The expression $|a + bi|$ represents the",False,34.94,1
+math500,graph,vanilla,math500_126,Intermediate Algebra,1+274i,"### Reasoning
+
+1.  **Analyze the function $F(z)$**:
+    The given function is $F(z) = \frac{z+i}{z-i}$. Let's compute the first few iterations of the sequence $z_n = F(z_{n-1})$ starting from an arbit",False,35.16,1
+math500,graph,vanilla,math500_136,Intermediate Algebra,64,"To find the sum of all possible values of $n$, we analyze the given conditions using the properties of power sums and inequalities.
+
+Let $S_k = \sum_{i=1}^n a_i^k$. We are given:
+1. $S_1 = 96$
+2. $S_2",False,34.84,1
+math500,graph,vanilla,math500_145,Intermediate Algebra,-2,"### Reasoning
+
+1.  **Analyze the given equation**:
+    We are given $z + \frac{1}{z} = \frac{1 + \sqrt{5}}{2}$.
+    Let $\phi = \frac{1 + \sqrt{5}}{2}$ be the Golden Ratio. The equation is $z + z^{-1}",False,34.96,1
+math500,graph,vanilla,math500_150,Intermediate Algebra,1,"To find the value of $f(2015, 2)$, let's analyze the recursive definition of the function $f(i, j)$.
+
+The function is defined as:
+1.  **Base Case ($i=0$):** $f(0, j) = \text{mod}_5(j+1)$ for $j \in \{",False,34.91,1
+math500,graph,vanilla,math500_175,Intermediate Algebra,3,3,True,28.13,1
+math500,graph,vanilla,math500_193,Intermediate Algebra,4,4,True,19.24,1
+math500,graph,vanilla,math500_195,Intermediate Algebra,24,24,True,12.34,1
+math500,graph,vanilla,math500_4,Algebra,\text{Evelyn},Evelyn,True,19.75,1
+math500,graph,vanilla,math500_20,Algebra,6+9i,6+9i,True,7.57,1
+math500,graph,vanilla,math500_23,Algebra,x=5,5,False,22.53,1
+math500,graph,vanilla,math500_33,Algebra,\frac{243}{625},\frac{243}{625},True,30.35,1
+math500,graph,vanilla,math500_42,Algebra,4,4,True,7.18,1
+math500,graph,vanilla,math500_48,Algebra,\frac{3}{2},\frac{3}{2},True,6.17,1
+math500,graph,vanilla,math500_56,Algebra,11,11,True,7.92,1
+math500,graph,vanilla,math500_66,Algebra,x^3+3x-6,x^3 + 3x - 6,True,17.2,1
+math500,graph,vanilla,math500_77,Algebra,4,4,True,8.74,1
+gpqa,none,tree,rec0wZvZgiz320KRs,Physics,C,C,True,277.66,3
+gpqa,none,tree,rec1zl5LvaatzGhFt,Physics,A,A,True,288.05,3
+gpqa,none,tree,rec2UlKqC6RFHdcro,Physics,A,A,True,497.67,3
+gpqa,none,tree,rec4UqStf9WUVif1f,Physics,C,C,True,340.45,5
+gpqa,none,tree,rec7qmSnbud4FHSqL,Physics,B,A,False,495.89,3
+gpqa,markdown,tree,rec0wZvZgiz320KRs,Physics,C,C,True,292.56,4
+gpqa,markdown,tree,rec1zl5LvaatzGhFt,Physics,A,A,True,290.59,3
+gpqa,markdown,tree,rec2UlKqC6RFHdcro,Physics,A,A,True,234.6,3
+gpqa,markdown,tree,rec4UqStf9WUVif1f,Physics,C,C,True,572.85,3
+gpqa,markdown,tree,rec7qmSnbud4FHSqL,Physics,B,,False,600.0,0
+gpqa,git,tree,rec0wZvZgiz320KRs,Physics,C,C,True,325.09,3
+gpqa,git,tree,rec1zl5LvaatzGhFt,Physics,A,A,True,307.08,3
+gpqa,git,tree,rec2UlKqC6RFHdcro,Physics,A,A,True,485.87,3
+gpqa,git,tree,rec4UqStf9WUVif1f,Physics,C,,False,600.0,0
+gpqa,git,tree,rec7qmSnbud4FHSqL,Physics,B,A,False,572.53,3
+gpqa,vector,tree,rec0wZvZgiz320KRs,Physics,C,C,True,307.51,3
+gpqa,vector,tree,rec1zl5LvaatzGhFt,Physics,A,A,True,323.23,3
+gpqa,vector,tree,rec2UlKqC6RFHdcro,Physics,A,A,True,559.05,3
+gpqa,vector,tree,rec4UqStf9WUVif1f,Physics,C,,False,600.0,0
+gpqa,vector,tree,rec7qmSnbud4FHSqL,Physics,B,,False,600.0,0
+gpqa,graph,tree,rec0wZvZgiz320KRs,Physics,C,C,True,325.73,3
+gpqa,graph,tree,rec1zl5LvaatzGhFt,Physics,A,A,True,307.77,3
+gpqa,graph,tree,rec2UlKqC6RFHdcro,Physics,A,A,True,240.3,3
+gpqa,graph,tree,rec4UqStf9WUVif1f,Physics,C,C,True,579.59,3
+gpqa,graph,tree,rec7qmSnbud4FHSqL,Physics,B,,False,600.0,0

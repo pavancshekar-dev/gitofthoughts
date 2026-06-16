@@ -1,0 +1,98 @@
+problem_id,domain,expected,predicted,passed,wall_seconds,steps
+math500_7,Precalculus,90^\circ,90,False,27.16,1
+math500_15,Precalculus,6 - 5i,"To find the complex number $w$, we interpret the geometric transformation described in the problem.
+
+**1. Understand the Transformation**
+The problem states that $w$ is obtained by rotating $z$ around",False,35.26,1
+math500_28,Precalculus,-2 + 7i,-2 + 7i,True,7.77,1
+math500_53,Precalculus,-\frac{\pi}{6},-\frac{\pi}{6},True,19.29,1
+math500_64,Precalculus,\frac{35}{64},"To find the constant $d$, we can use the method of comparing coefficients by substituting specific values for $x$ or using the properties of trigonometric expansions.
+
+The given equation is:
+$$(\sin x",False,35.11,1
+math500_74,Precalculus,\cot x,\cot x,True,14.42,1
+math500_99,Precalculus,\begin{pmatrix} -1/3 \\ 2/3 \\ 5/3 \end{pmatrix},"### Reasoning
+
+We are given the vector $\mathbf{a} = \begin{pmatrix} 1 \\ 1 \\ 1 \end{pmatrix}$ and need to find a vector $\mathbf{v}$ satisfying two conditions:
+1.  $\mathbf{a} \cdot \mathbf{v} = 2$
+",False,35.31,1
+math500_143,Precalculus,3 \sqrt{5},3\sqrt{5},True,20.36,1
+math500_151,Precalculus,144,144,True,27.06,1
+math500_164,Precalculus,-\sqrt{3},"To simplify the expression $\tan 100^\circ + 4 \sin 100^\circ$, we will proceed step-by-step, converting terms to sine and cosine and utilizing trigonometric identities.
+
+### Step 1: Convert to Sine a",False,34.84,1
+math500_11,Intermediate Algebra,\frac{3}{56},Q(x) = p(x) - \frac{x}{x^2-1}$ is not a polynomial in the strict sense because of the rational part,False,34.91,1
+math500_19,Intermediate Algebra,3,3,True,24.67,1
+math500_25,Intermediate Algebra,"1,-2","To find all integers $n$ such that $f(n) = n$, we first need to determine the explicit form of the function $f(x)$.
+
+**Step 1: Determine the form of $f(x)$**
+The given functional equation is:
+\[f(x) +",False,35.47,1
+math500_43,Intermediate Algebra,70 \sqrt{2},"To find the minimum value of the expression
+\[ S = \sqrt{x^2 + 400} + \sqrt{y^2 + 900} + \sqrt{x^2 + y^2 - 80x - 100y + 4100} \]
+for $0 \le x \le 40$ and $0 \le y \le 50$, we interpret each term geome",False,35.28,1
+math500_57,Intermediate Algebra,16,16,True,10.69,1
+math500_61,Intermediate Algebra,-256,-256,True,29.27,1
+math500_69,Intermediate Algebra,-1,-1,True,15.06,1
+math500_78,Intermediate Algebra,"(-2,1)","### Reasoning
+
+1.  **Analyze the given equation:**
+    We are given the function $f(x) = x^3 + 3x^2 + 1$ and the condition:
+    \[ f(x) - f(a) = (x - a)^2 (x - b) \]
+    where $a \neq 0$.
+
+2.  **Expan",False,35.26,1
+math500_83,Intermediate Algebra,2,2,True,21.41,1
+math500_101,Intermediate Algebra,850,"### Reasoning
+
+1.  **Analyze the Equation Structure**:
+    The given equation is $x^{10} + (13x-1)^{10} = 0$.
+    Let $y = 13x - 1$. The equation becomes $x^{10} + y^{10} = 0$.
+    This implies $x^{10",False,35.31,1
+math500_103,Intermediate Algebra,"(3,4]","To find the values of $\lambda \in [0, 4]$ for which there exists an $x \in [0, 1]$ such that $f(x) \neq x$ but $f(f(x)) = x$, we proceed with the following steps:
+
+### 1. Analyze the condition $f(f(x",False,35.3,1
+math500_106,Intermediate Algebra,\frac43,\frac{4}{3},False,9.44,1
+math500_110,Intermediate Algebra,504,"To find the value of $a_1$, let's analyze the properties of the sequence $a_n$ based on the given conditions.
+
+**1. Analyze the Geometric and Arithmetic Conditions**
+
+Let the sequence be $a_1, a_2, a_",False,35.17,1
+math500_118,Intermediate Algebra,81,"To find the number of ordered pairs $(a,b)$ of integers such that $|a + bi| \le 5$, we proceed with the following steps:
+
+1.  **Understand the condition**:
+    The modulus of a complex number $z = a +",False,35.16,1
+math500_126,Intermediate Algebra,1+274i,"### Reasoning
+
+1.  **Analyze the function $F(z)$**:
+    The function is given by $F(z) = \frac{z+i}{z-i}$.
+    Let's compute the first few iterations of the sequence $z_n = F(z_{n-1})$ starting with a",False,35.22,1
+math500_136,Intermediate Algebra,64,"To find the sum of all possible values of $n$, we analyze the given conditions using inequalities derived from the properties of real numbers.
+
+The given conditions are:
+1. $\sum_{i=1}^n a_i = 96$
+2. ",False,35.27,1
+math500_145,Intermediate Algebra,-2,"### Reasoning
+
+Let the given equation be:
+\[ z + \frac{1}{z} = \phi \]
+where $\phi = \frac{1 + \sqrt{5}}{2}$ is the Golden Ratio.
+
+**Step 1: Analyze the properties of $\phi$.**
+The number $\phi$ satis",False,35.6,1
+math500_150,Intermediate Algebra,1,"To find the value of $f(2015, 2)$, let's analyze the recursive definition of the function $f(i, j)$.
+
+The function is defined as:
+1.  **Base Case ($i=0$):** $f(0, j) = \text{mod}_5(j+1)$ for $j \in \{",False,35.59,1
+math500_175,Intermediate Algebra,3,3,True,31.98,1
+math500_193,Intermediate Algebra,4,4,True,22.0,1
+math500_195,Intermediate Algebra,24,24,True,18.6,1
+math500_4,Algebra,\text{Evelyn},Evelyn,True,23.2,1
+math500_20,Algebra,6+9i,6+9i,True,6.71,1
+math500_23,Algebra,x=5,5,False,22.99,1
+math500_33,Algebra,\frac{243}{625},\frac{243}{625},True,31.48,1
+math500_42,Algebra,4,4,True,9.6,1
+math500_48,Algebra,\frac{3}{2},\frac{3}{2},True,7.16,1
+math500_56,Algebra,11,11,True,6.6,1
+math500_66,Algebra,x^3+3x-6,x^3 + 3x - 6,True,16.82,1
+math500_77,Algebra,4,4,True,7.63,1

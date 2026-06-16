@@ -1,0 +1,32 @@
+{
+  "backends": [
+    "none",
+    "markdown",
+    "git",
+    "vector",
+    "graph"
+  ],
+  "benchmarks": [
+    "gpqa",
+    "math500"
+  ],
+  "study_agent": "vanilla",
+  "K": 40,
+  "vanilla_test": 40,
+  "tree_test": 5,
+  "tree_backends": [
+    "none",
+    "markdown",
+    "git",
+    "vector",
+    "graph"
+  ],
+  "tree_benchmarks": [
+    "gpqa"
+  ],
+  "iterations": 1,
+  "vanilla_timeout": 150,
+  "tree_timeout": 600,
+  "model": "Qwen/Qwen3.5-9B",
+  "started": "2026-06-05T08:39:33.186339"
+}

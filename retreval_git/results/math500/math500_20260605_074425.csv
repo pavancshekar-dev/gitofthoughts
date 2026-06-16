@@ -1,0 +1,18 @@
+problem_id,subject,level,expected,predicted,passed,wall_seconds,steps,raw_excerpt
+math500_0,Precalculus,2,"\left( 3, \frac{\pi}{2} \right)","(3, \frac{\pi}{2})",True,76.86,3,"To convert the rectangular coordinates $(0, 3)$ to polar coordinates $(r, \theta)$:
+
+1.  **Calculate $r$**:
+    The formula for the radial distance is $r = \sqrt{x^2 + y^2}$.
+    Substituting $x = 0$ and $y = 3$:
+    $r = \sqrt{0^2 + 3^2} = \sqrt{9} = 3$.
+    Since $r > 0$, we have $r = 3$.
+
+2.  **C"
+math500_1,Intermediate Algebra,5,p - q,,False,240.0,0,
+math500_2,Algebra,3,\frac{14}{3},\frac{14}{3},True,120.43,5,"To solve the problem, we need to evaluate the function $f(x) = \frac{3x-2}{x-2}$ at $x = -2$, $x = -1$, and $x = 0$, and then sum the results.
+
+**Step 1: Evaluate $f(-2)$**
+Substitute $x = -2$ into the function:
+$$f(-2) = \frac{3(-2) - 2}{-2 - 2} = \frac{-6 - 2}{-4} = \frac{-8}{-4} = 2$$
+
+**Step 2: "

@@ -1,0 +1,11 @@
+[core]
+	repositoryformatversion = 0
+	filemode = true
+	bare = false
+	logallrefupdates = true
+	commitGraph = true
+[user]
+	name = ReTreVal
+	email = retreval@research.local
+[gc]
+	auto = 0

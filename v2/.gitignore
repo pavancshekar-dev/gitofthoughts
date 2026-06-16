@@ -1,0 +1,16 @@
+.venv/
+runs/
+*.log
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+demos/_crash_runs/
+
+# experiment artifacts
+runs/
+runs_bench/
+runs_smoke/
+results/
+figures/
+*.log

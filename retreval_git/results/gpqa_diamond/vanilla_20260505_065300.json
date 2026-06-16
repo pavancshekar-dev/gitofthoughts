@@ -1,0 +1,40 @@
+{
+  "arm": "vanilla",
+  "timestamp": "20260505_065300",
+  "num_problems": 100,
+  "passed": 33,
+  "accuracy_pct": 33.0,
+  "wall_seconds_total": 71.5,
+  "wall_seconds_avg": 0.71,
+  "timeout_per_question": 60,
+  "self_consistency": 0,
+  "iterations": 2,
+  "domain_breakdown": {
+    "Biology": {
+      "total": 12,
+      "passed": 5,
+      "accuracy_pct": 41.67
+    },
+    "Chemistry": {
+      "total": 51,
+      "passed": 18,
+      "accuracy_pct": 35.29
+    },
+    "Physics": {
+      "total": 37,
+      "passed": 10,
+      "accuracy_pct": 27.03
+    }
+  },
+  "csv_path": "/workspace/retreval_git/results/gpqa_diamond/vanilla_20260505_065300.csv",
+  "env": {
+    "LLM_PROVIDER": "vllm",
+    "VLLM_MODEL": "Qwen/Qwen3.5-9B",
+    "VLLM_BASE_URL": "http://localhost:8000/v1",
+    "GPQA_MODE": "1",
+    "GIT_MEMORY": "1",
+    "MAX_FEEDBACK_LOOPS": "",
+    "REACT_MAX_STEPS": "",
+    "TEMPERATURE": "0.3"
+  }
+}
